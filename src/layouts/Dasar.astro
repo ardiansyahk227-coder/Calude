@@ -4,10 +4,11 @@ import { konten, videoSiap, tulisanSiap, isiKontak, PRATINJAU } from '../lib/kon
 const { judul, deskripsi = konten.profil.ringkasan } = Astro.props;
 const judulPenuh = judul ? `${judul} — ${konten.profil.nama}` : `${konten.profil.nama} — ${konten.profil.peran}`;
 const p = Astro.url.pathname;
+const adaTulisan = (await tulisanSiap()).length > 0;
 // Menu Video/Tulisan hanya muncul bila sudah ada karyanya (atau saat pratinjau).
 const menu = [
   (PRATINJAU || videoSiap().length > 0) && { href: '/video/', label: 'Video' },
-  { href: tulisanSiap().length > 0 ? '/tulisan/' : '/#tulisan', label: 'Tulisan' },
+  { href: adaTulisan ? '/tulisan/' : '/#tulisan', label: 'Tulisan' },
   { href: '/#layanan', label: 'Layanan' },
   { href: '/#tentang', label: 'Tentang' },
   (PRATINJAU || isiKontak().length > 0) && { href: '/#kontak', label: 'Kontak' },

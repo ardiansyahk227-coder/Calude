@@ -2,6 +2,7 @@
 // Ardi tidak perlu mengubah berkas ini.
 import { parse } from 'yaml';
 import mentah from '../data/konten.yaml?raw';
+import { ambilTulisanBlog, gabungkan } from './blog.js';
 
 export const konten = parse(mentah);
 
@@ -14,9 +15,14 @@ const ada = (v) => typeof v === 'string' ? v.trim() !== '' : v != null;
 export const siap = (item) => ada(item?.judul) && ada(item?.tautan);
 
 export const videoSiap = () => (konten.video ?? []).filter(siap);
-export const tulisanSiap = () => (konten.tulisan ?? []).filter(siap);
 export const videoBelum = () => (konten.video ?? []).filter((v) => !siap(v));
-export const tulisanBelum = () => (konten.tulisan ?? []).filter((t) => !siap(t));
+// Semua tulisan: dari konten.yaml, ditambah tulisan terbaru dari blog (jika ambil_otomatis: true).
+export async function semuaTulisan() {
+  const dariBlog = await ambilTulisanBlog(konten.blog);
+  return gabungkan(konten.tulisan ?? [], dariBlog);
+}
+export const tulisanSiap = async () => (await semuaTulisan()).filter(siap);
+export const tulisanBelum = async () => (await semuaTulisan()).filter((t) => !siap(t));
 
 // Ambil ID video YouTube dari tautan, untuk gambar sampul otomatis.
 export function idYouTube(url = '') {

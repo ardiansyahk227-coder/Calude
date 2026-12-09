@@ -60,7 +60,7 @@ tulisan:
     ringkasan: "Tentang dampak limbah tambang nikel di Dusun Mawang, Bantaeng, Sulawesi Selatan."
     tempat_terbit: "Catatan Perjalanan"
     tahun: ""
-    # Tempel alamat lengkap tulisan ini dari blog:
+    # Boleh dikosongkan: diisi otomatis dari blog bila judulnya sama.
     tautan: ""
     unggulan: true
   - judul: ""
@@ -77,6 +77,13 @@ tulisan:
 blog:
   nama: "Catatan Perjalanan"
   tautan: "https://ardiansyahhk.wordpress.com"
+  # true = tulisan terbaru dari blog otomatis ikut tampil di bawah tulisan di atas.
+  #        Tulisan "Terusir Secara Pelan-Pelan" juga otomatis mendapat tautannya
+  #        bila judulnya sama persis dengan di blog.
+  # false = hanya tulisan yang ditulis di berkas ini yang tampil.
+  ambil_otomatis: true
+  # Berapa tulisan terbaru yang diambil dari blog:
+  jumlah: 12
 
 # ---------------- LAYANAN ----------------
 layanan:

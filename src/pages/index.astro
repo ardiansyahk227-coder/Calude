@@ -7,7 +7,10 @@ import { konten, videoSiap, tulisanSiap, videoBelum, tulisanBelum, isiKontak, ad
 
 const { profil, tentang, layanan, blog } = konten;
 const video = videoSiap().slice(0, 3);
-const tulisan = tulisanSiap().slice(0, 3);
+const semuaSiap = await tulisanSiap();
+// Beranda: tulisan unggulan dulu, lalu yang lain, maksimal 4.
+const tulisan = [...semuaSiap.filter((t) => t.unggulan), ...semuaSiap.filter((t) => !t.unggulan)].slice(0, 4);
+const belumTulisan = await tulisanBelum();
 const kontak = isiKontak();
 const js = tentang.jejak_sistem;
 const tampilVideo = PRATINJAU || video.length > 0;
@@ -54,12 +57,14 @@ const tampilKontak = PRATINJAU || kontak.length > 0;
       <div class="wadah">
         <div class="bagian-kepala">
           <div><p class="kecil">Karya</p><h2>Tulisan</h2></div>
-          {ada(blog?.tautan) && <a href={blog.tautan} target="_blank" rel="noopener">Blog {blog.nama} ↗</a>}
+          {semuaSiap.length > tulisan.length
+            ? <a href="/tulisan/">Semua tulisan →</a>
+            : ada(blog?.tautan) && <a href={blog.tautan} target="_blank" rel="noopener">Blog {blog.nama} ↗</a>}
         </div>
         {tulisan.length > 0
           ? <div class="kisi">{tulisan.map((t) => <KartuTulisan t={t} />)}</div>
           : ada(blog?.tautan) && <p class="ringkas-blog">Catatan dan tulisan saya bisa dibaca di blog <a href={blog.tautan} target="_blank" rel="noopener">{blog.nama}</a>.</p>}
-        {tulisanBelum().map((t) => (
+        {belumTulisan.map((t) => (
           <Pengingat teks={ada(t.judul) ? `tautan untuk tulisan "${t.judul}".` : 'satu tulisan (judul dan tautan).'} />
         ))}
       </div>

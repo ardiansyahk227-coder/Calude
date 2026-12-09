@@ -1,0 +1,31 @@
+# Membangun ulang situs sekali sehari, supaya tulisan baru di blog WordPress
+# ikut tampil tanpa perlu mengedit apa pun.
+#
+# Cara kerjanya: GitHub "mengetuk" alamat Deploy Hook milik Cloudflare Pages
+# (atau Netlify). Alamat itu disimpan sebagai rahasia bernama DEPLOY_HOOK_URL.
+# Selama rahasia itu belum dibuat, langkah ini dilewati tanpa error.
+# Cara membuatnya ada di PANDUAN.md, bagian "Tulisan dari blog".
+
+name: Perbarui tulisan dari blog
+
+on:
+  schedule:
+    - cron: '17 22 * * *'   # setiap hari sekitar pukul 05.17 WIB
+  workflow_dispatch:         # bisa juga dijalankan manual dari tab Actions
+
+permissions: {}
+
+jobs:
+  bangun-ulang:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Minta situs dibangun ulang
+        env:
+          HOOK: ${{ secrets.DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "DEPLOY_HOOK_URL belum diatur; tidak ada yang dilakukan."
+            exit 0
+          fi
+          curl -fsS -X POST "$HOOK" > /dev/null
+          echo "Permintaan bangun ulang terkirim."

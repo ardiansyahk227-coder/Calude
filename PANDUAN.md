@@ -77,6 +77,24 @@ Pilih salah satu. Keduanya gratis untuk situs seperti ini dan otomatis memperbar
 
 > ⚠️ Begitu dipublikasikan, situs bisa dibaca siapa pun dan bisa tersimpan di mesin pencari meski nanti dihapus. Periksa dulu di komputer.
 
+## Tulisan dari blog (otomatis)
+
+Tulisan terbaru di blog WordPress **Catatan Perjalanan** otomatis tampil di bagian Tulisan, di bawah tulisan yang kamu tulis sendiri di `konten.yaml`. Pengaturannya di bagian `blog:` di `konten.yaml`:
+
+- `ambil_otomatis: true` untuk menyalakan, `false` untuk mematikan.
+- `jumlah: 12` adalah banyaknya tulisan terbaru yang diambil.
+- Tulisan yang sudah ada di `konten.yaml` (misalnya "Terusir Secara Pelan-Pelan") tidak muncul dua kali. Kalau tautannya kosong, tautan dan tahunnya diisi otomatis dari blog, **asal judulnya sama persis** dengan di blog.
+- Ingin satu tulisan blog jadi tulisan unggulan? Tulis judulnya di `konten.yaml` dengan `unggulan: true`.
+- Kalau blog sedang tidak bisa dihubungi, situs tetap jadi; yang tampil hanya tulisan dari `konten.yaml`.
+
+**Agar tulisan baru muncul sendiri setiap hari** (dilakukan sekali, setelah situs dipublikasikan):
+1. Cloudflare Pages: buka proyek → **Settings → Builds → Deploy hooks → Add deploy hook**, beri nama `harian`, cabang `main` (atau cabang yang dipublikasikan). Salin alamat yang muncul.
+   (Netlify: **Site configuration → Build & deploy → Build hooks → Add build hook**.)
+2. Di GitHub, buka repositori ini → **Settings → Secrets and variables → Actions → New repository secret**. Nama: `DEPLOY_HOOK_URL`, isi: alamat tadi. Simpan.
+3. Selesai. Setiap hari sekitar pukul 05.17 WIB situs dibangun ulang. Untuk mencoba sekarang: tab **Actions → Perbarui tulisan dari blog → Run workflow**.
+
+Catatan: jadi tulisan baru muncul paling lambat sehari setelah terbit. Alamat deploy hook bersifat rahasia (siapa pun yang memegangnya bisa memicu pembangunan ulang), jadi simpan hanya di Secrets, jangan di berkas. Pada repositori publik, GitHub menghentikan jadwal otomatis setelah 60 hari tanpa aktivitas; kalau itu terjadi, klik "Enable workflow" di tab Actions.
+
 ## 4. Memasang domain sendiri
 
 Usulan: `ardiansyahk.id` (cadangan `ardiansyahk.com`). **Ketersediaannya belum dicek.**
@@ -92,7 +110,7 @@ Usulan: `ardiansyahk.id` (cadangan `ardiansyahk.com`). **Ketersediaannya belum d
 ## Masih kosong (diisi Ardi, jangan dikarang)
 - Foto
 - Tiga video (judul, jenis, tahun, peran, tautan)
-- Tautan langsung tulisan "Terusir Secara Pelan-Pelan" dan dua tulisan lain
+- Dua tulisan lain (opsional, karena tulisan blog sudah tampil otomatis); periksa juga bahwa judul "Terusir Secara Pelan-Pelan" sama persis dengan di blog
 - Email, Instagram, LinkedIn
 - Satu kalimat tentang Jejak Sistem
 - Keputusan domain
