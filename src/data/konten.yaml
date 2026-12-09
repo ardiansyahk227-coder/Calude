@@ -1,0 +1,94 @@
+# ================================================================
+#  KONTEN WEBSITE ARDIANSYAH K
+#  Ini satu-satunya berkas yang perlu diedit untuk mengubah isi situs.
+#
+#  Aturan singkat:
+#  - Teks di sebelah kanan titik dua ( : ) boleh diubah.
+#  - Jangan ubah kata di sebelah kiri titik dua (judul:, tautan:, dst).
+#  - Jaga jarak spasi di awal baris tetap sama (pakai spasi, bukan Tab).
+#  - Kalau teks mengandung titik dua, apit dengan tanda petik: "Contoh: begini"
+#  - Isian yang dibiarkan kosong ("") TIDAK tampil di situs yang dipublikasikan.
+#    Saat pratinjau di komputer, isian kosong muncul sebagai kotak pengingat kuning.
+# ================================================================
+
+profil:
+  nama: "Ardiansyah K"
+  peran: "Creative Campaigner"
+  ringkasan: "Lebih dari 4 tahun mengerjakan kampanye kreatif, produksi video, dan pengelolaan media sosial."
+  # Taruh foto di folder public/foto/, lalu tulis namanya di sini, misalnya: "/foto/ardi.jpg"
+  foto: ""
+
+tentang:
+  paragraf:
+    - "Saya Creative Campaigner dengan pengalaman lebih dari 4 tahun di kampanye kreatif, produksi video, dan pengelolaan media sosial."
+    - "Saya pernah mengerjakan video dokumenter dan kampanye media sosial untuk organisasi masyarakat sipil, termasuk Koalisi Masyarakat Sipil untuk Reformasi Kepolisian, dan menjadi paralegal di LBH Makassar."
+    - "Saat ini saya menempuh S1 Hukum di Sekolah Tinggi Hukum Indonesia Jentera, Jakarta."
+  jejak_sistem:
+    nama: "Jejak Sistem"
+    keterangan: "Pendiri"
+    # Satu kalimat tentang Jejak Sistem (belum diisi):
+    deskripsi: ""
+    tautan: ""
+
+# ---------------- VIDEO ----------------
+# Untuk menambah video: salin satu blok dari "- judul:" sampai "tautan:", tempel di bawahnya, lalu ubah isinya.
+# Tautan boleh YouTube atau Instagram. Untuk YouTube, gambar sampul muncul otomatis.
+video:
+  - judul: ""
+    jenis: ""      # misalnya: Dokumenter, Video kampanye
+    tahun: ""
+    peran: ""      # misalnya: Sutradara, Penyunting
+    ringkasan: ""
+    tautan: ""
+  - judul: ""
+    jenis: ""
+    tahun: ""
+    peran: ""
+    ringkasan: ""
+    tautan: ""
+  - judul: ""
+    jenis: ""
+    tahun: ""
+    peran: ""
+    ringkasan: ""
+    tautan: ""
+
+# ---------------- TULISAN ----------------
+# Untuk menambah tulisan: salin satu blok, tempel di bawahnya, lalu ubah isinya.
+tulisan:
+  - judul: "Terusir Secara Pelan-Pelan"
+    ringkasan: "Tentang dampak limbah tambang nikel di Dusun Mawang, Bantaeng, Sulawesi Selatan."
+    tempat_terbit: "Catatan Perjalanan"
+    tahun: ""
+    # Tempel alamat lengkap tulisan ini dari blog:
+    tautan: ""
+    unggulan: true
+  - judul: ""
+    ringkasan: ""
+    tempat_terbit: ""
+    tahun: ""
+    tautan: ""
+  - judul: ""
+    ringkasan: ""
+    tempat_terbit: ""
+    tahun: ""
+    tautan: ""
+
+blog:
+  nama: "Catatan Perjalanan"
+  tautan: "https://ardiansyahhk.wordpress.com"
+
+# ---------------- LAYANAN ----------------
+layanan:
+  - judul: "Kampanye kreatif"
+    deskripsi: "Merancang dan menjalankan kampanye untuk isu dan organisasi."
+  - judul: "Produksi video"
+    deskripsi: "Video dokumenter dan video kampanye untuk media sosial."
+  - judul: "Pengelolaan media sosial"
+    deskripsi: "Mengelola akun dan konten media sosial organisasi."
+
+# ---------------- KONTAK ----------------
+kontak:
+  email: ""
+  instagram: ""   # tautan lengkap, misalnya https://www.instagram.com/namaakun
+  linkedin: ""    # tautan lengkap profil LinkedIn

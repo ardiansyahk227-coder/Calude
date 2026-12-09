@@ -1,0 +1,12 @@
+---
+import { ada } from '../lib/konten.js';
+const { t } = Astro.props;
+const meta = [t.tempat_terbit, t.tahun].filter(ada);
+---
+<article class:list={['kartu', 'kartu-tulisan', { unggulan: t.unggulan }]}>
+  {t.unggulan && <p class="label">Tulisan unggulan</p>}
+  {meta.length > 0 && <p class="meta">{meta.join(' · ')}</p>}
+  <h3><a href={t.tautan} target="_blank" rel="noopener">{t.judul}</a></h3>
+  {ada(t.ringkasan) && <p>{t.ringkasan}</p>}
+  <p class="tautan-kecil">Baca tulisan ↗</p>
+</article>

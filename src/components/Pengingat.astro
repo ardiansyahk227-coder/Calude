@@ -1,0 +1,11 @@
+---
+// Kotak kuning yang HANYA muncul saat pratinjau di komputer,
+// untuk mengingatkan isian yang belum diisi di konten.yaml.
+import { PRATINJAU } from '../lib/konten.js';
+const { teks } = Astro.props;
+---
+{PRATINJAU && (
+  <p class="pengingat" role="note">
+    <strong>Belum diisi:</strong>{" "}{teks}{" "}<span>(edit <code>src/data/konten.yaml</code>; kotak ini tidak tampil di situs publik)</span>
+  </p>
+)}

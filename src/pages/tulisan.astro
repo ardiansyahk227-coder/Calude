@@ -1,0 +1,21 @@
+---
+// Halaman daftar semua tulisan. Isinya otomatis dari konten.yaml.
+import Dasar from '../layouts/Dasar.astro';
+import KartuTulisan from '../components/KartuTulisan.astro';
+import Pengingat from '../components/Pengingat.astro';
+import { konten, tulisanSiap, tulisanBelum, ada } from '../lib/konten.js';
+const daftar = tulisanSiap();
+const { blog } = konten;
+---
+<Dasar judul="Tulisan" deskripsi="Kumpulan tulisan.">
+  <section class="bagian">
+    <div class="wadah">
+      <div class="bagian-kepala">
+        <div><p class="kecil">Karya</p><h1>Tulisan</h1></div>
+        {ada(blog?.tautan) && <a href={blog.tautan} target="_blank" rel="noopener">Blog {blog.nama} ↗</a>}
+      </div>
+      {daftar.length > 0 ? <div class="kisi">{daftar.map((t) => <KartuTulisan t={t} />)}</div> : <p>Tulisan lain bisa dibaca di blog.</p>}
+      {tulisanBelum().length > 0 && <Pengingat teks={`${tulisanBelum().length} tulisan (judul dan tautan).`} />}
+    </div>
+  </section>
+</Dasar>

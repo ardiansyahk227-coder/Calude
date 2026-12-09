@@ -1,0 +1,2 @@
+Taruh foto di folder ini (misalnya ardi.jpg, ukuran sekitar 800x1000 piksel),
+lalu tulis "/foto/ardi.jpg" pada isian foto: di src/data/konten.yaml.

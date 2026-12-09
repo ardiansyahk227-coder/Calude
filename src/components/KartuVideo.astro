@@ -1,0 +1,20 @@
+---
+import { idYouTube, platform, ada } from '../lib/konten.js';
+const { v } = Astro.props;
+const id = idYouTube(v.tautan);
+const meta = [v.jenis, v.tahun, v.peran && `Peran: ${v.peran}`].filter(ada);
+---
+<article class="kartu kartu-video">
+  <a href={v.tautan} target="_blank" rel="noopener" class="sampul" aria-label={`Tonton ${v.judul} di ${platform(v.tautan)}`}>
+    {id
+      ? <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" width="480" height="360" />
+      : <span class="sampul-kosong">{platform(v.tautan)}</span>}
+    <span class="putar" aria-hidden="true">▶</span>
+  </a>
+  <div class="isi">
+    {meta.length > 0 && <p class="meta">{meta.join(' · ')}</p>}
+    <h3><a href={v.tautan} target="_blank" rel="noopener">{v.judul}</a></h3>
+    {ada(v.ringkasan) && <p>{v.ringkasan}</p>}
+    <p class="tautan-kecil">Tonton di {platform(v.tautan)} ↗</p>
+  </div>
+</article>

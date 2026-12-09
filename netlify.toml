@@ -1,0 +1,7 @@
+# Pengaturan untuk Netlify (tidak dipakai bila memilih Cloudflare Pages).
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"

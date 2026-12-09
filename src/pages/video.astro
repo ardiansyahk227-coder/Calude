@@ -1,0 +1,17 @@
+---
+// Halaman daftar semua video. Isinya otomatis dari konten.yaml.
+import Dasar from '../layouts/Dasar.astro';
+import KartuVideo from '../components/KartuVideo.astro';
+import Pengingat from '../components/Pengingat.astro';
+import { videoSiap, videoBelum } from '../lib/konten.js';
+const daftar = videoSiap();
+---
+<Dasar judul="Video" deskripsi="Kumpulan karya video.">
+  <section class="bagian">
+    <div class="wadah">
+      <div class="bagian-kepala"><div><p class="kecil">Karya</p><h1>Video</h1></div></div>
+      {daftar.length > 0 ? <div class="kisi">{daftar.map((v) => <KartuVideo v={v} />)}</div> : <p>Karya video akan segera ditambahkan.</p>}
+      {videoBelum().length > 0 && <Pengingat teks={`${videoBelum().length} video.`} />}
+    </div>
+  </section>
+</Dasar>

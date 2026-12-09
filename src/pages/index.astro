@@ -1,0 +1,113 @@
+---
+import Dasar from '../layouts/Dasar.astro';
+import KartuVideo from '../components/KartuVideo.astro';
+import KartuTulisan from '../components/KartuTulisan.astro';
+import Pengingat from '../components/Pengingat.astro';
+import { konten, videoSiap, tulisanSiap, videoBelum, tulisanBelum, isiKontak, ada, PRATINJAU } from '../lib/konten.js';
+
+const { profil, tentang, layanan, blog } = konten;
+const video = videoSiap().slice(0, 3);
+const tulisan = tulisanSiap().slice(0, 3);
+const kontak = isiKontak();
+const js = tentang.jejak_sistem;
+const tampilVideo = PRATINJAU || video.length > 0;
+const tampilTulisan = PRATINJAU || tulisan.length > 0 || ada(blog?.tautan);
+const tampilKontak = PRATINJAU || kontak.length > 0;
+---
+<Dasar>
+  <section class="bagian" id="beranda">
+    <div class="wadah beranda">
+      <div>
+        <h1>{profil.nama}</h1>
+        <p class="peran">{profil.peran}</p>
+        <p class="ringkas">{profil.ringkasan}</p>
+        <div class="tombol-baris">
+          {tampilVideo && <a class="tombol" href="#video">Lihat karya</a>}
+          {tampilKontak && <a class="tombol garis" href="#kontak">Hubungi saya</a>}
+        </div>
+      </div>
+      {(ada(profil.foto) || PRATINJAU) && (
+        <div class="foto">
+          {ada(profil.foto)
+            ? <img src={profil.foto} alt={`Foto ${profil.nama}`} width="800" height="1000" />
+            : <div class="foto-kosong"><span>Foto belum diisi<br />(isian <code>foto:</code> di konten.yaml)</span></div>}
+        </div>
+      )}
+    </div>
+  </section>
+
+  {tampilVideo && (
+    <section class="bagian" id="video">
+      <div class="wadah">
+        <div class="bagian-kepala">
+          <div><p class="kecil">Karya</p><h2>Video</h2></div>
+          {videoSiap().length > 3 && <a href="/video/">Semua video →</a>}
+        </div>
+        {video.length > 0 && <div class="kisi">{video.map((v) => <KartuVideo v={v} />)}</div>}
+        {videoBelum().length > 0 && <Pengingat teks={`${videoBelum().length} video (judul dan tautan wajib diisi agar tampil).`} />}
+      </div>
+    </section>
+  )}
+
+  {tampilTulisan && (
+    <section class="bagian" id="tulisan">
+      <div class="wadah">
+        <div class="bagian-kepala">
+          <div><p class="kecil">Karya</p><h2>Tulisan</h2></div>
+          {ada(blog?.tautan) && <a href={blog.tautan} target="_blank" rel="noopener">Blog {blog.nama} ↗</a>}
+        </div>
+        {tulisan.length > 0
+          ? <div class="kisi">{tulisan.map((t) => <KartuTulisan t={t} />)}</div>
+          : ada(blog?.tautan) && <p class="ringkas-blog">Catatan dan tulisan saya bisa dibaca di blog <a href={blog.tautan} target="_blank" rel="noopener">{blog.nama}</a>.</p>}
+        {tulisanBelum().map((t) => (
+          <Pengingat teks={ada(t.judul) ? `tautan untuk tulisan "${t.judul}".` : 'satu tulisan (judul dan tautan).'} />
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section class="bagian" id="layanan">
+    <div class="wadah">
+      <div class="bagian-kepala"><div><p class="kecil">Yang saya kerjakan</p><h2>Layanan</h2></div></div>
+      <ul class="layanan-daftar">
+        {layanan.map((l) => (
+          <li><h3>{l.judul}</h3>{ada(l.deskripsi) && <p>{l.deskripsi}</p>}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="bagian" id="tentang">
+    <div class="wadah tentang">
+      <div><p class="kecil">Profil</p><h2>Tentang</h2></div>
+      <div class="teks">
+        {tentang.paragraf.map((p) => <p>{p}</p>)}
+        <div class="sorot">
+          <p>
+            <strong>{js.keterangan} {ada(js.tautan) ? <a href={js.tautan} target="_blank" rel="noopener">{js.nama}</a> : js.nama}</strong>
+            {ada(js.deskripsi) && <>. {js.deskripsi}</>}
+          </p>
+        </div>
+        {!ada(js.deskripsi) && <Pengingat teks="satu kalimat deskripsi Jejak Sistem." />}
+      </div>
+    </div>
+  </section>
+
+  {tampilKontak && (
+  <section class="bagian" id="kontak">
+    <div class="wadah tentang">
+      <div><p class="kecil">Mari bekerja sama</p><h2>Kontak</h2></div>
+      <div>
+        {kontak.length > 0 && (
+          <ul class="kontak-daftar">
+            {kontak.map((k) => (
+              <li><a href={k.href} target={k.label === 'Email' ? undefined : '_blank'} rel="noopener"><strong>{k.label}</strong><span>{k.nilai}</span></a></li>
+            ))}
+          </ul>
+        )}
+        {kontak.length < 3 && <Pengingat teks="email, Instagram, dan/atau LinkedIn." />}
+      </div>
+    </div>
+  </section>
+  )}
+</Dasar>

@@ -1,0 +1,55 @@
+---
+import '../styles/global.css';
+import { konten, videoSiap, tulisanSiap, isiKontak, PRATINJAU } from '../lib/konten.js';
+const { judul, deskripsi = konten.profil.ringkasan } = Astro.props;
+const judulPenuh = judul ? `${judul} — ${konten.profil.nama}` : `${konten.profil.nama} — ${konten.profil.peran}`;
+const p = Astro.url.pathname;
+// Menu Video/Tulisan hanya muncul bila sudah ada karyanya (atau saat pratinjau).
+const menu = [
+  (PRATINJAU || videoSiap().length > 0) && { href: '/video/', label: 'Video' },
+  { href: tulisanSiap().length > 0 ? '/tulisan/' : '/#tulisan', label: 'Tulisan' },
+  { href: '/#layanan', label: 'Layanan' },
+  { href: '/#tentang', label: 'Tentang' },
+  (PRATINJAU || isiKontak().length > 0) && { href: '/#kontak', label: 'Kontak' },
+].filter(Boolean);
+---
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>{judulPenuh}</title>
+    <meta name="description" content={deskripsi} />
+    <meta property="og:title" content={judulPenuh} />
+    <meta property="og:description" content={deskripsi} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <a class="lewati" href="#utama">Langsung ke isi</a>
+    <header class="kepala">
+      <div class="wadah kepala-isi">
+        <a href="/" class="merek">{konten.profil.nama}</a>
+        <nav aria-label="Menu utama">
+          <ul>
+            {menu.map((m) => (
+              <li><a href={m.href} aria-current={p === m.href ? 'page' : undefined}>{m.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="utama">
+      <slot />
+    </main>
+    <footer class="kaki">
+      <div class="wadah">
+        <p>© {new Date().getFullYear()} {konten.profil.nama}</p>
+      </div>
+    </footer>
+  </body>
+</html>
