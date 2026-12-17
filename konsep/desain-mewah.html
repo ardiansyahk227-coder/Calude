@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desain beranda sinematik</title>
+<meta name="claude:search" content="Mockup desain beranda website portofolio pribadi bergaya sinematik dan mewah: latar gelap, judul serif besar, adegan senja lebar seperti layar bioskop, kartu karya video, tulisan unggulan, layanan, tentang dan kontak. Mirip situs rumah produksi film atau studio dokumenter.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f1110;--bg2:#161816;--ink:#ece6da;--mut:#a59f93;--line:#2b2d2a;--ac:#e0452b;--serif:'Instrument Serif',Georgia,serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 'Inter Tight',system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.02;margin:0}
+em{font-family:var(--serif);font-style:italic}
+p{margin:0 0 1em;max-width:62ch}
+.pad{padding-inline:max(5vw,18px)}
+.in{max-width:1240px;margin-inline:auto}
+.note{font-size:13px;color:var(--mut)}
+.mark{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--mut)}
+.mark::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ac)}
+/* nav */
+nav{position:absolute;inset:0 0 auto;z-index:4}
+nav .in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:22px;flex-wrap:wrap}
+.wm{font-family:var(--serif);font-size:26px;text-decoration:none}
+nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;flex-wrap:wrap;align-items:center}
+nav ul a{text-decoration:none;color:#d9d2c5;font-size:15px}
+nav ul a:hover{color:#fff}
+.pill{border:1px solid #ece6da66;border-radius:99px;padding:8px 18px}
+/* hero */
+.hero{position:relative;min-height:min(92vh,860px);display:grid;align-items:end;overflow:hidden;isolation:isolate}
+.hero svg{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0f111000 35%,#0f1110e6 88%,#0f1110 100%)}
+.hero .in{width:100%;padding-block:0 clamp(40px,7vw,90px)}
+.hero h1{font-size:clamp(64px,13vw,184px);letter-spacing:-.02em}
+.hero .role{font-size:clamp(26px,3.6vw,46px);color:#f3d9c9;margin-top:6px}
+.hero .row{display:flex;justify-content:space-between;align-items:end;gap:28px;flex-wrap:wrap;margin-top:28px}
+.hero p{font-size:18px;color:#d9d2c5;max-width:46ch;margin:0}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:99px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600}
+.btn.o{background:transparent;color:var(--ink);border:1px solid #ece6da66}
+.btn:hover{background:#fff}.btn.o:hover{background:#ece6da14}
+.tc{position:absolute;top:96px;right:max(5vw,18px);font-variant-numeric:tabular-nums;font-size:13px;color:#ece6dab3;display:flex;gap:10px;align-items:center}
+.tc i{width:9px;height:9px;border-radius:50%;background:var(--ac)}
+/* sections */
+section{padding-block:clamp(64px,10vw,140px);border-top:1px solid var(--line)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,52px)}
+.head h2{font-size:clamp(40px,6vw,80px)}
+.head a{color:var(--mut);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:4px}
+.state{font-family:var(--serif);font-size:clamp(30px,4.4vw,58px);line-height:1.12;max-width:22ch}
+.state em{color:#f3d9c9}
+/* video */
+.vg{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px}
+.vg .side{display:grid;gap:22px}
+.fr{position:relative;border-radius:4px;overflow:hidden;background:#1b1d1b;aspect-ratio:16/9}
+.big{display:flex;flex-direction:column}.big .fr{aspect-ratio:auto;flex:1;min-height:340px}
+.fr svg{position:absolute;inset:0;width:100%;height:100%}
+.fr .play{position:absolute;left:20px;bottom:20px;width:56px;height:56px;border-radius:50%;background:#ece6dae6;display:grid;place-items:center}
+.fr .play::after{content:"";border-left:14px solid var(--bg);border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+.vc h3{font-size:clamp(24px,2.6vw,34px);margin-top:14px}
+.vc .meta{color:var(--mut);font-size:14px;margin-top:4px}
+/* tulisan */
+.essay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(28px,5vw,72px);align-items:center}
+.essay .art{aspect-ratio:4/5;border-radius:4px;overflow:hidden;position:relative}
+.essay .art svg{width:100%;height:100%;display:block}
+.essay h3{font-size:clamp(44px,6.4vw,92px);margin:14px 0 22px}
+.essay p{font-size:19px;color:#d9d2c5}
+.read{display:inline-flex;gap:10px;align-items:center;margin-top:10px;text-decoration:none;border-bottom:1px solid var(--ac);padding-bottom:4px}
+/* layanan */
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+.svc div{padding:28px 28px 8px 0;border-right:1px solid var(--line)}
+.svc div+div{padding-left:28px}.svc div:last-child{border-right:0}
+.svc h3{font-size:clamp(30px,3.2vw,42px);margin-bottom:14px}
+.svc p{color:var(--mut)}
+/* tentang */
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,5vw,72px)}
+.ab .ph{aspect-ratio:4/5;border-radius:4px;background:#1b1d1b;display:grid;place-items:center;text-align:center;color:var(--mut);font-size:14px;padding:20px;border:1px dashed #3a3c38}
+.ab .ph em{display:block;font-size:30px;color:var(--ink);margin-bottom:6px}
+.ab p{font-size:18px;color:#d9d2c5}
+.facts{list-style:none;padding:0;margin:28px 0 0;border-top:1px solid var(--line)}
+.facts li{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.facts span{color:var(--mut);font-size:14px}
+/* kontak */
+.ct{text-align:left}
+.ct h2{font-size:clamp(56px,11vw,160px);letter-spacing:-.02em}
+.ct h2 em{color:#f3d9c9}
+.links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:clamp(28px,5vw,60px);border-top:1px solid var(--line)}
+.links div{padding:22px 0;border-bottom:1px solid var(--line)}
+.links b{display:block;font-weight:500}.links span{color:var(--mut);font-size:15px}
+footer{border-top:1px solid var(--line);padding-block:28px;color:var(--mut);font-size:14px}
+footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+@media(max-width:820px){.vg,.essay,.ab{grid-template-columns:minmax(0,1fr)}.svc,.links{grid-template-columns:minmax(0,1fr)}.svc div,.svc div+div{border-right:0;padding:24px 0 4px;border-bottom:1px solid var(--line)}.big .fr{min-height:0;flex:none;width:100%;aspect-ratio:16/9}.tc{display:none}nav ul li:not(:last-child){display:none}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2a33"/><stop offset=".55" stop-color="#7a4a3c"/><stop offset=".78" stop-color="#e08a5a"/><stop offset="1" stop-color="#f1c08f"/></linearGradient>
+      <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98a64"/><stop offset="1" stop-color="#1d2326"/></linearGradient>
+      <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff1d6"/><stop offset=".4" stop-color="#ffd09a"/><stop offset="1" stop-color="#ffd09a" stop-opacity="0"/></radialGradient>
+      <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .07 0"/></filter>
+    </defs>
+    <rect width="1600" height="900" fill="url(#sky)"/>
+    <circle cx="1080" cy="560" r="230" fill="url(#sun)"/>
+    <circle cx="1080" cy="560" r="46" fill="#fff4de"/>
+    <path d="M0 520 C180 470 300 430 470 455 C640 480 720 410 880 420 C1040 430 1180 480 1320 455 C1460 430 1540 450 1600 460 L1600 600 L0 600Z" fill="#5c3b34" opacity=".55"/>
+    <path d="M0 565 C160 520 330 500 520 530 C700 558 820 515 1000 520 C1180 525 1330 560 1600 540 L1600 640 L0 640Z" fill="#3a2a28" opacity=".8"/>
+    <rect y="600" width="1600" height="300" fill="url(#sea)"/>
+    <g fill="#fff2dc" opacity=".55"><rect x="1040" y="612" width="80" height="3" rx="1.5"/><rect x="1000" y="632" width="160" height="3" rx="1.5"/><rect x="1020" y="656" width="120" height="2" rx="1"/><rect x="960" y="684" width="240" height="2" rx="1"/></g>
+    <path d="M0 600 C220 590 360 620 560 640 C700 655 760 700 700 900 L0 900Z" fill="#141716"/>
+    <g fill="#0f1110"><rect x="300" y="520" width="7" height="110"/><path d="M303 520 c-40 -8 -60 4 -78 18 c26 -6 50 -6 78 -6z M303 520 c36 -14 62 -6 80 8 c-28 -2 -52 -2 -80 4z M303 520 c-10 -34 -34 -46 -52 -50 c18 16 34 30 52 54z M303 522 c18 -30 44 -38 62 -38 c-20 12 -40 22 -62 40z"/>
+      <path d="M402 612 l34 -2 l4 -22 l8 0 l-2 22 l70 -4 l-12 22 l-96 4z"/></g>
+    <rect width="1600" height="900" filter="url(#grain)"/>
+  </svg>
+  <nav class="pad" aria-label="Menu utama"><div class="in">
+    <a class="wm" href="#">Ardiansyah K</a>
+    <ul><li><a href="#video">Video</a></li><li><a href="#tulisan">Tulisan</a></li><li><a href="#layanan">Layanan</a></li><li><a href="#tentang">Tentang</a></li><li><a class="pill" href="#kontak">Hubungi</a></li></ul>
+  </div></nav>
+  <div class="tc" aria-hidden="true"><i></i>REC 00:00:04:12</div>
+  <div class="in pad">
+    <h1>Ardiansyah K</h1>
+    <div class="role"><em>Creative Campaigner</em></div>
+    <div class="row">
+      <p>Lebih dari 4 tahun mengerjakan kampanye kreatif, produksi video, dan pengelolaan media sosial.</p>
+      <div class="cta"><a class="btn" href="#video">Tonton karya</a><a class="btn o" href="#kontak">Mari bekerja sama</a></div>
+    </div>
+  </div>
+</header>
+
+<section class="pad" aria-label="Pernyataan"><div class="in">
+  <p class="state">Mengubah isu publik menjadi <em>video dan kampanye</em> yang bisa dipahami banyak orang.</p>
+  <p class="mark">Kalimat positioning usulan; menunggu persetujuan Ardi</p>
+</div></section>
+
+<section class="pad" id="video"><div class="in">
+  <div class="head"><h2>Karya <em>video</em></h2><a href="#">Semua video</a></div>
+  <div class="vg">
+    <article class="vc big">
+      <div class="fr"><svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="v1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a3a3c"/><stop offset="1" stop-color="#5a3b30"/></linearGradient></defs><rect width="160" height="90" fill="url(#v1)"/><path d="M0 62 C40 52 70 58 100 50 C125 44 145 48 160 46 L160 90 L0 90Z" fill="#141716" opacity=".7"/></svg><span class="play"></span></div>
+      <h3>Judul video utama</h3><p class="meta">Dokumenter · tahun · peran — belum diisi</p>
+    </article>
+    <div class="side">
+      <article class="vc"><div class="fr"><svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice"><rect width="160" height="90" fill="#25302f"/><circle cx="110" cy="40" r="22" fill="#c27a55" opacity=".5"/></svg><span class="play"></span></div><h3>Video kedua</h3><p class="meta">Belum diisi</p></article>
+      <article class="vc"><div class="fr"><svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice"><rect width="160" height="90" fill="#2e2622"/><rect x="0" y="58" width="160" height="32" fill="#1a1c1a"/></svg><span class="play"></span></div><h3>Video ketiga</h3><p class="meta">Belum diisi</p></article>
+    </div>
+  </div>
+  <p class="note" style="margin-top:18px">Bingkai berwarna adalah tempat sampul; akan diganti otomatis dengan cuplikan YouTube dari video asli.</p>
+</div></section>
+
+<section class="pad" id="tulisan"><div class="in essay">
+  <div class="art"><svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="t1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b3430"/><stop offset="1" stop-color="#7a5a45"/></linearGradient></defs><rect width="400" height="500" fill="url(#t1)"/><path d="M0 300 C80 280 150 320 230 300 C300 282 350 300 400 290 L400 500 L0 500Z" fill="#26211e"/><path d="M0 360 C120 340 220 380 400 350 L400 500 L0 500Z" fill="#8b4a33" opacity=".55"/><g fill="#14120f"><rect x="90" y="250" width="40" height="30"/><path d="M84 252 l26 -20 l26 20z"/><rect x="150" y="262" width="30" height="22"/><path d="M146 264 l19 -14 l19 14z"/></g></svg></div>
+  <div>
+    <span class="mark">Tulisan unggulan · Catatan Perjalanan</span>
+    <h3>Terusir Secara <em>Pelan-Pelan</em></h3>
+    <p>Tentang dampak limbah tambang nikel di Dusun Mawang, Bantaeng, Sulawesi Selatan.</p>
+    <a class="read" href="#">Baca tulisan →</a>
+  </div>
+</div></section>
+
+<section class="pad" id="layanan"><div class="in">
+  <div class="head"><h2>Yang saya <em>kerjakan</em></h2></div>
+  <div class="svc">
+    <div><h3>Kampanye kreatif</h3><p>Merancang dan menjalankan kampanye untuk isu dan organisasi.</p></div>
+    <div><h3>Produksi video</h3><p>Video dokumenter dan video kampanye untuk media sosial.</p></div>
+    <div><h3>Media sosial</h3><p>Mengelola akun dan konten media sosial organisasi.</p></div>
+  </div>
+</div></section>
+
+<section class="pad" id="tentang"><div class="in ab">
+  <div class="ph"><div><em>Potret Ardi</em>Foto belum ada · tegak 4:5, hitam-putih atau warna hangat</div></div>
+  <div>
+    <h2 style="font-size:clamp(40px,6vw,80px);margin-bottom:26px">Tentang</h2>
+    <p>Saya pernah mengerjakan video dokumenter dan kampanye media sosial untuk organisasi masyarakat sipil, termasuk Koalisi Masyarakat Sipil untuk Reformasi Kepolisian, dan menjadi paralegal di LBH Makassar.</p>
+    <ul class="facts">
+      <li><span>Peran</span><div>Creative Campaigner, 4+ tahun</div></li>
+      <li><span>Studi</span><div>S1 Hukum, Sekolah Tinggi Hukum Indonesia Jentera</div></li>
+      <li><span>Pendiri</span><div>Jejak Sistem</div></li>
+      <li><span>Sebelumnya</span><div>Paralegal, LBH Makassar</div></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="pad ct" id="kontak"><div class="in">
+  <h2>Mari bekerja <em>sama.</em></h2>
+  <div class="links">
+    <div><b>Email</b><span>Belum diisi</span></div>
+    <div><b>Instagram</b><span>Belum diisi</span></div>
+    <div><b>LinkedIn</b><span>Belum diisi</span></div>
+  </div>
+</div></section>
+
+<footer class="pad"><div class="in"><span>© 2026 Ardiansyah K</span><span>Mockup desain · gambar adegan adalah ilustrasi pengganti foto</span></div></footer>
+
+</body>
+</html>
