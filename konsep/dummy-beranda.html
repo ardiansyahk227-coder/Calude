@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dummy beranda Ardiansyah K</title>
+<meta name="claude:search" content="Wireframe atau dummy beranda website portofolio Ardiansyah K, abu-abu tanpa desain, mengikuti susunan situs Dhruv Rathee: hero dengan foto, logo lembaga, tentang, angka, karya video bernomor dengan sumber, tulisan, nilai yang diperjuangkan, kerja sama, kontak. Setiap bagian diberi catatan isi yang dibutuhkan.">
+<style>
+:root{color-scheme:light;--ink:#222;--mut:#777;--box:#e4e4e4;--box2:#d2d2d2;--line:#bdbdbd;--note:#fff6c7;--noteline:#e4cf62}
+:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#f4f4f2;color:var(--ink);font:15px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(4vw,14px)}
+.top{background:#222;color:#eee;padding:14px 0;font-size:13px}
+.top .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;align-items:center}
+.top b{color:#fff}
+.top label{display:inline-flex;gap:8px;align-items:center;cursor:pointer}
+.page{background:#fff;border:1px solid var(--line);margin:22px auto 60px;max-width:1120px}
+.sec{position:relative;border-bottom:1px dashed var(--line);padding:34px max(3vw,14px)}
+.sec:last-child{border-bottom:0}
+.tag{position:absolute;top:10px;left:max(3vw,14px);font-size:11px;letter-spacing:.08em;color:var(--mut);text-transform:uppercase}
+.box{background:var(--box);border:1px solid var(--box2);border-radius:4px;display:flex;align-items:center;justify-content:center;text-align:center;color:#666;font-size:13px;padding:10px;position:relative;overflow:hidden}
+.box.x::before,.box.x::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent calc(50% - .5px),var(--box2) 50%,transparent calc(50% + .5px))}
+.box.x::after{background:linear-gradient(to top left,transparent calc(50% - .5px),var(--box2) 50%,transparent calc(50% + .5px))}
+.box span{position:relative;z-index:1;background:var(--box);padding:2px 6px}
+.ph{color:#999}
+.fact{background:#eef6ee;border-bottom:1px solid #9cc79c}
+h1,h2,h3{margin:0;font-weight:700;line-height:1.15}
+h1{font-size:clamp(30px,5vw,54px)}
+h2{font-size:clamp(22px,3vw,32px);margin-bottom:12px}
+h3{font-size:16px}
+i.em{font-style:italic;text-decoration:underline wavy #999 1px;text-underline-offset:5px}
+p{margin:0 0 .8em;max-width:62ch}
+.btn{display:inline-block;border:2px solid #333;border-radius:4px;padding:9px 16px;font-size:13px;font-weight:700;margin:4px 8px 4px 0}
+.btn.solid{background:#333;color:#fff}
+.note{display:block;background:var(--note);border:1px solid var(--noteline);border-radius:4px;padding:10px 14px;font-size:12.5px;line-height:1.5;margin-top:16px;color:#4a4000;max-width:none}
+.note b{color:#2f2900}
+body.no-notes .note{display:none}
+nav.site{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:16px max(3vw,14px);border-bottom:1px solid var(--line)}
+nav.site ul{display:flex;flex-wrap:wrap;gap:6px 18px;list-style:none;margin:0;padding:0;font-size:13px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700}
+.dot{width:30px;height:30px;border-radius:50%;background:var(--box2)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;padding-top:44px}
+.hero .box{aspect-ratio:4/5;max-height:440px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.logos{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:8px}
+.logos .box{height:64px;font-size:12px}
+.two{display:grid;grid-template-columns:.9fr 1.1fr;gap:30px;align-items:start}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:6px}
+.stat{border:1px solid var(--line);border-radius:4px;padding:12px}
+.stat b{display:block;font-size:24px;color:#aaa}
+.stat small{color:var(--mut);font-size:12px}
+.tl{list-style:none;padding:0;margin:14px 0 0}
+.tl li{display:grid;grid-template-columns:70px 1fr;gap:10px;padding:10px 0;border-top:1px solid #eee;font-size:13px}
+.tl li b{color:#aaa}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.card{border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.card .box{border:0;border-radius:0;aspect-ratio:16/9}
+.card .num{position:absolute;top:8px;right:8px;z-index:2;background:#333;color:#fff;font-size:11px;padding:2px 7px;border-radius:3px}
+.card .c{padding:12px;font-size:13px}
+.card .c small{display:block;color:var(--mut);margin-top:6px}
+.val{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.val div{border-top:2px solid #333;padding-top:10px;font-size:13px}
+.val b{font-size:12px;color:var(--mut)}
+.form{display:grid;gap:8px;max-width:440px;margin-top:10px}
+.form .box{height:40px;justify-content:flex-start}
+footer.site{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:12px;color:var(--mut)}
+@media (max-width:760px){.hero,.two{grid-template-columns:1fr}.hero .box{max-height:300px}.stats{grid-template-columns:repeat(2,1fr)}.grid3,.val{grid-template-columns:1fr}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;vertical-align:-2px;margin-right:6px;border-radius:2px}
+.lg1::before{background:#eef6ee;border:1px solid #9cc79c}
+.lg2::before{background:var(--box);border:1px solid var(--box2)}
+.lg3::before{background:var(--note);border:1px solid var(--noteline)}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+<div><b>DUMMY BERANDA · konsep, bukan desain</b> · susunan mengikuti dhruvrathee.com</div>
+<div class="legend"><span class="lg1">fakta yang sudah ada</span><span class="lg2">belum ada, diisi nanti</span><span class="lg3">catatan untuk Ardi</span></div>
+<label><input type="checkbox" id="tg" checked> tampilkan catatan</label>
+</div></div>
+
+<div class="page">
+
+<nav class="site">
+<div class="logo"><div class="dot"></div>Ardiansyah K</div>
+<ul><li>Tentang</li><li>Karya</li><li>Tulisan</li><li>Kerja sama</li><li>Kontak</li></ul>
+<span class="btn">Jejak Sistem →</span>
+</nav>
+
+<section class="sec">
+<span class="tag">01 · Pembuka (hero)</span>
+<div class="hero">
+<div>
+<h1>Cerita yang <i class="em">menggerakkan</i> perubahan.</h1>
+<p style="margin-top:18px"><span class="fact">Creative Campaigner dengan pengalaman 4+ tahun</span> di kampanye kreatif, produksi video dan pengelolaan media sosial. Saya membuat <span class="fact">dokumenter dan kampanye media sosial untuk organisasi masyarakat sipil.</span></p>
+<div class="row"><span class="btn solid">Lihat karya</span><span class="btn">Ajak kerja sama →</span></div>
+<span class="note"><b>Catatan:</b> judul "Cerita yang menggerakkan perubahan" hanya draf. Di situs Dhruv: "Explainers <i>that inspire</i>", satu kata dimiringkan dan diberi warna. Ardi perlu memilih satu kalimat dan satu kata kuncinya.</span>
+</div>
+<div class="box x"><span>FOTO ARDI<br>(potret, setengah badan)</span></div>
+</div>
+</section>
+
+<section class="sec">
+<span class="tag">02 · Bekerja bersama</span>
+<p style="color:var(--mut);font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin:6px 0 10px">Bekerja bersama</p>
+<div class="logos">
+<div class="box fact" style="background:#eef6ee">Koalisi Masyarakat Sipil untuk Reformasi Kepolisian</div>
+<div class="box fact" style="background:#eef6ee">LBH Makassar</div>
+<div class="box ph">[logo lembaga]</div>
+<div class="box ph">[logo lembaga]</div>
+<div class="box ph">[logo lembaga]</div>
+</div>
+<span class="note"><b>Catatan:</b> versi Dhruv berisi "Work featured on" dengan logo Netflix, TIME, Al Jazeera. Untuk Ardi, isinya lembaga yang benar-benar pernah bekerja bersama. Perlu: daftar lembaga, izin memakai logonya, dan file logonya.</span>
+</section>
+
+<section class="sec">
+<span class="tag">03 · Tentang saya</span>
+<div class="two">
+<div class="box x" style="aspect-ratio:4/3"><span>FOTO KEGIATAN<br>(di lapangan / saat syuting)</span></div>
+<div>
+<h2>Siapa saya</h2>
+<p>Saya <span class="fact">mahasiswa S1 Hukum di STH Indonesia Jentera, Jakarta</span>, <span class="fact">paralegal di LBH Makassar</span>, dan <span class="fact">pendiri Jejak Sistem</span>.</p>
+<p class="ph">[1–2 kalimat: kenapa Ardi memadukan hukum dan cerita visual]</p>
+<div class="stats">
+<div class="stat"><b>4+</b><small>tahun di kampanye kreatif</small></div>
+<div class="stat"><b>—</b><small>[jumlah video]</small></div>
+<div class="stat"><b>—</b><small>[jumlah kampanye]</small></div>
+<div class="stat"><b>—</b><small>[jumlah lembaga]</small></div>
+</div>
+<ul class="tl">
+<li><b>[tahun]</b><span class="ph">[penghargaan / pencapaian, kalau ada]</span></li>
+<li><b>[tahun]</b><span class="ph">[karya terpilih / diputar di festival, kalau ada]</span></li>
+</ul>
+</div>
+</div>
+<span class="note"><b>Catatan:</b> Dhruv memamerkan angka (subscriber, views) dan penghargaan (TIME, India Today). Hanya "4+ tahun" yang sudah pasti. Angka dan penghargaan lain diisi Ardi; kalau belum ada, bagian ini cukup berisi satu angka saja atau dihapus.</span>
+</section>
+
+<section class="sec">
+<span class="tag">04 · Karya terbaru, beserta sumbernya</span>
+<h2>Karya terbaru, <i class="em">beserta sumbernya</i></h2>
+<p>Setiap video dilengkapi riset dan sumber yang bisa diperiksa.</p>
+<div class="grid3">
+<div class="card"><div class="box x"><span class="num">#03</span><span>THUMBNAIL VIDEO</span></div><div class="c"><b>[Judul video 3]</b><small>[jenis · tahun · peran] · Sumber: [PDF riset]</small></div></div>
+<div class="card"><div class="box x"><span class="num">#02</span><span>THUMBNAIL VIDEO</span></div><div class="c"><b>[Judul video 2]</b><small>[jenis · tahun · peran] · Sumber: [PDF riset]</small></div></div>
+<div class="card"><div class="box x"><span class="num">#01</span><span>THUMBNAIL VIDEO</span></div><div class="c"><b>[Judul video 1]</b><small>[jenis · tahun · peran] · Sumber: [PDF riset]</small></div></div>
+</div>
+<div class="row" style="margin-top:16px"><span class="btn">Semua karya →</span></div>
+<span class="note"><b>Catatan:</b> ini bagian terpenting, dan ciri khas Dhruv: video diberi nomor dan setiap video ada sumbernya. Cocok untuk kampanye dan dokumenter karena menunjukkan kerja Ardi berbasis riset. Perlu: 3 tautan video, dan bila ada, dokumen riset atau sumbernya.</span>
+</section>
+
+<section class="sec">
+<span class="tag">05 · Tulisan</span>
+<div class="two">
+<div>
+<h2>Catatan Perjalanan</h2>
+<p><span class="fact">Tulisan dari blog Catatan Perjalanan</span>, diambil otomatis setiap ada tulisan baru.</p>
+<span class="btn">Baca semua tulisan →</span>
+</div>
+<div>
+<div class="card" style="margin-bottom:10px"><div class="c"><small>Tulisan unggulan</small><b class="fact">Terusir Secara Pelan-Pelan</b><small>Limbah tambang nikel di Dusun Mawang, Bantaeng, Sulawesi Selatan.</small></div></div>
+<div class="card"><div class="c"><b class="ph">[Tulisan lain dari blog]</b></div></div>
+</div>
+</div>
+<span class="note"><b>Catatan:</b> bagian ini tidak ada di situs Dhruv. Saya tambahkan karena Ardi punya blog dan tulisan yang kuat. Isinya sudah tersambung otomatis ke blog.</span>
+</section>
+
+<section class="sec">
+<span class="tag">06 · Yang saya perjuangkan</span>
+<h2>Yang saya perjuangkan</h2>
+<div class="val">
+<div><b>01</b><br><span class="ph">[Nilai 1]</span><br><small class="ph">[1 kalimat penjelasan]</small></div>
+<div><b>02</b><br><span class="ph">[Nilai 2]</span><br><small class="ph">[1 kalimat penjelasan]</small></div>
+<div><b>03</b><br><span class="ph">[Nilai 3]</span><br><small class="ph">[1 kalimat penjelasan]</small></div>
+</div>
+<span class="note"><b>Catatan:</b> Dhruv menulis "What I believe in": Rationalism, dan seterusnya. Nilai Ardi harus dari Ardi sendiri. Sebagai bahan pikir, kerja Ardi selama ini menyentuh reformasi kepolisian, bantuan hukum, dan lingkungan.</span>
+</section>
+
+<section class="sec">
+<span class="tag">07 · Kerja sama</span>
+<h2>Bisa bekerja sama untuk</h2>
+<div class="grid3">
+<div class="card"><div class="c"><b>Kampanye kreatif</b><small class="ph">[1 kalimat]</small></div></div>
+<div class="card"><div class="c"><b>Produksi video & dokumenter</b><small class="ph">[1 kalimat]</small></div></div>
+<div class="card"><div class="c"><b>Pengelolaan media sosial</b><small class="ph">[1 kalimat]</small></div></div>
+</div>
+<span class="note"><b>Catatan:</b> tiga layanan ini diambil dari bidang kerja Ardi. Di situs Dhruv bagian ini bernama "Work With Me".</span>
+</section>
+
+<section class="sec">
+<span class="tag">08 · Kontak</span>
+<h2>Punya isu yang perlu diceritakan?</h2>
+<div class="form">
+<div class="box ph">Nama</div>
+<div class="box ph">Lembaga / email</div>
+<div class="box ph" style="height:80px;align-items:flex-start">Ceritakan isunya…</div>
+<span class="btn solid" style="justify-self:start">Kirim</span>
+</div>
+<p style="margin-top:14px" class="ph">[email] · [Instagram] · [LinkedIn]</p>
+<span class="note"><b>Catatan:</b> ide dari Johnny Harris ("Have an idea for a story?"). Perlu: email, Instagram dan LinkedIn Ardi. Formulirnya bisa dibuat nanti.</span>
+</section>
+
+<section class="sec">
+<span class="tag">09 · Kaki halaman</span>
+<footer class="site"><span>© Ardiansyah K</span><span>Tentang · Karya · Tulisan · Kerja sama · Kontak</span><span>Jejak Sistem →</span></footer>
+</section>
+
+</div>
+<script>
+document.getElementById('tg').addEventListener('change',function(e){document.body.classList.toggle('no-notes',!e.target.checked)});
+</script>
+</body>
+</html>
