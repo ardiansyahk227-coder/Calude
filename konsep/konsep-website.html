@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Konsep website Ardiansyah K</title>
+<meta name="claude:search" content="Dokumen konsep untuk website portofolio pribadi seorang creative campaigner: positioning, peta situs, susunan beranda, model konten dasbor admin, tiga arah visual dan tahapan kerja. Dibuka dengan mockup beranda di bingkai browser, lalu tabel dan contoh palet warna. Mirip brief desain atau dokumen perencanaan website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Archivo:wght@500;800&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#faf8f5,#141311);--ink:light-dark(#1c1a17,#f2efe9);--mut:light-dark(#5c564d,#b3ab9f);
+--line:light-dark(#e2dcd2,#34302a);--panel:light-dark(#f1ede6,#1e1c19);--ac:light-dark(#c2410c,#fb8a4c);
+--deep:#1c1a17;--deepink:#f2efe9}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Space Grotesk',system-ui,sans-serif;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:19px}
+p{margin:0 0 1em;max-width:68ch}a{color:var(--ac)}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+.hero{background:var(--deep);color:var(--deepink)}
+.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p{color:#d8d1c6;font-size:17px}.hero .lead{font-size:19px;color:var(--deepink)}
+.hero a{color:#fb8a4c}
+.tag{display:inline-block;background:#c2410c;color:#fff;font-weight:600;font-size:14px;padding:4px 12px;border-radius:999px;margin-bottom:18px}
+.nav{position:sticky;top:0;z-index:3;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .in{display:flex;gap:22px;overflow-x:auto;padding:12px max(5vw,16px);max-width:none}
+.nav a{flex:none;color:var(--mut);text-decoration:none;font-size:15px}.nav a:hover{color:var(--ac)}
+/* mockup browser */
+.br{background:#faf8f5;color:#1c1a17;border-radius:14px;overflow:hidden;box-shadow:0 30px 60px -20px #000c;border:1px solid #3a352f}
+.br .bar{background:#e9e4dc;display:flex;align-items:center;gap:6px;padding:9px 12px}
+.br .bar i{width:10px;height:10px;border-radius:50%;background:#cfc7bb}
+.br .url{margin-left:10px;background:#faf8f5;border-radius:6px;font-size:13px;padding:3px 10px;color:#5c564d;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mk{padding:18px 22px 22px}
+.mk .top{display:flex;justify-content:space-between;font-size:13px;color:#5c564d;border-bottom:1px solid #e2dcd2;padding-bottom:10px;margin-bottom:18px;gap:10px;flex-wrap:wrap}
+.mk .top b{color:#1c1a17;font-family:'Space Grotesk'}
+.mk .hx{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;align-items:center}
+.mk h4{font-family:'Space Grotesk';font-size:clamp(24px,3.2vw,38px);margin:0;line-height:1}
+.mk .rl{color:#c2410c;font-family:'Space Grotesk';font-weight:600;margin:8px 0}
+.mk .sm{font-size:13px;color:#5c564d;margin:0 0 10px}
+.mk .btn{display:inline-block;background:#c2410c;color:#fff;border-radius:99px;font-size:12px;padding:5px 12px;font-weight:600}
+.mk .ph{aspect-ratio:4/5;border-radius:10px;background:repeating-linear-gradient(135deg,#ece6dc 0 10px,#f1ede6 10px 20px);display:grid;place-items:center;font-size:12px;color:#5c564d;text-align:center;padding:8px}
+.mk .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.mk .vc{background:#f1ede6;border-radius:8px;overflow:hidden;font-size:11px;color:#5c564d}
+.mk .vc div{aspect-ratio:16/9;background:#e2dcd2;position:relative}
+.mk .vc div::after{content:"";position:absolute;left:8px;bottom:8px;width:18px;height:18px;border-radius:50%;background:#c2410c}
+.hero .mk .vc p{margin:6px 8px 8px;color:#5c564d;font-size:11px}.hero .mk .sm{color:#5c564d}
+.note{font-size:13px;color:var(--mut)}.hero .note{color:#a39b8f}
+/* summary */
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px)}
+.sum div{border-top:3px solid var(--ac);padding-top:14px}
+.sum b{display:block;font-family:'Space Grotesk';font-size:21px;margin-bottom:6px}
+/* sitemap */
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:20px}
+.pg{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.pg code{color:var(--ac);font-size:14px}.pg b{display:block;font-family:'Space Grotesk';font-size:18px;margin:2px 0 6px}
+.pg p{font-size:14px;color:var(--mut);margin:0}
+.pg.new{border-style:dashed}.pg.adm{background:var(--ink);color:var(--bg);border-color:var(--ink)}.pg.adm p{color:inherit;opacity:.75}.pg.adm code{color:#fb8a4c}
+/* steps */
+.steps{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:8px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;background:var(--panel);border-radius:12px;padding:14px 16px}
+.steps li::before{counter-increment:s;content:counter(s);width:36px;height:36px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font-weight:700;font-family:'Space Grotesk'}
+.steps b{font-family:'Space Grotesk';font-size:17px}.steps span{display:block;color:var(--mut);font-size:15px}
+/* table */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-top:16px}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:'Space Grotesk';font-size:15px;border-bottom:2px solid var(--ink)}
+td:first-child{font-weight:600;white-space:nowrap}
+/* directions */
+.dirs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}
+.dir{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column}
+.dir .pv{padding:22px;min-height:230px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.dir .sw{display:flex;gap:6px}.dir .sw i{flex:1;height:22px;border-radius:5px;border:1px solid #0002}
+.dir .tx{padding:16px 20px 20px}.dir .tx p{font-size:15px;color:var(--mut);margin-bottom:.6em}
+.pick{display:inline-block;background:var(--ac);color:#fff;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;margin-bottom:8px}
+.dA{background:#faf8f5;color:#1c1a17}.dA h4{font-family:'Space Grotesk';font-size:30px;margin:0;line-height:1}.dA em{color:#c2410c;font-style:normal;font-family:'Space Grotesk';font-weight:600}
+.dB{background:#ffffff;color:#0a0a0a;border-bottom:6px solid #d7261e}.dB h4{font-family:Archivo;font-weight:800;font-size:32px;margin:0;line-height:.95;letter-spacing:-.02em}.dB em{font-style:normal;background:#d7261e;color:#fff;padding:0 6px;font-family:Archivo;font-weight:500}
+.dC{background:#1f3b34;color:#f3efe4}.dC h4{font-family:Fraunces;font-weight:600;font-size:30px;margin:0;line-height:1}.dC em{font-style:normal;color:#e2b04a}
+/* checklist */
+.need{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:18px}
+.need div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg)}
+.need b{display:block;font-family:'Space Grotesk'}.need span{color:var(--mut);font-size:14px}
+.alt{background:var(--panel)}
+.warn{border-left:4px solid var(--ac);padding:12px 16px;background:var(--bg);border-radius:0 10px 10px 0;margin-top:18px}
+.warn p{margin:0}
+@media(max-width:820px){.hero .in,.sum,.dirs{grid-template-columns:minmax(0,1fr)}.mk .hx{grid-template-columns:minmax(0,1fr) 90px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut);font-weight:400}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="in">
+    <div>
+      <span class="tag">Konsep · draf untuk disetujui</span>
+      <h1>Satu rumah untuk karya Ardiansyah K</h1>
+      <p class="lead">Website portofolio yang memperlihatkan video, tulisan dan layanan dalam satu alamat, dikelola sendiri lewat dasbor, tanpa iklan dan tanpa templat.</p>
+      <p>Dibangun dengan Next.js + Payload CMS, seperti mbgwatch.org. Isinya hanya fakta dan karya yang Ardi berikan; yang belum ada ditandai kosong, tidak dikarang.</p>
+    </div>
+    <figure style="margin:0">
+      <div class="br" role="img" aria-label="Mockup beranda website di jendela browser">
+        <div class="bar"><i></i><i></i><i></i><span class="url">ardiansyahk.com</span></div>
+        <div class="mk">
+          <div class="top"><b>Ardiansyah K</b><span>Video · Tulisan · Layanan · Tentang · Kontak</span></div>
+          <div class="hx">
+            <div>
+              <h4>Ardiansyah K</h4>
+              <p class="rl">Creative Campaigner</p>
+              <p class="sm">Lebih dari 4 tahun mengerjakan kampanye kreatif, produksi video, dan pengelolaan media sosial.</p>
+              <span class="btn">Lihat karya</span>
+            </div>
+            <div class="ph">Foto Ardi<br>(belum ada)</div>
+          </div>
+          <div class="row">
+            <div class="vc"><div></div><p>Video 1 · belum diisi</p></div>
+            <div class="vc"><div></div><p>Video 2 · belum diisi</p></div>
+            <div class="vc"><div></div><p>Video 3 · belum diisi</p></div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="note" style="margin-top:10px">Mockup beranda. Domain di bilah alamat hanya contoh; belum dibeli.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Bagian dokumen"><div class="in">
+  <a href="#inti">Inti konsep</a><a href="#peta">Peta situs</a><a href="#beranda">Susunan beranda</a><a href="#dasbor">Isi dasbor</a><a href="#visual">Arah visual</a><a href="#bahan">Bahan dari Ardi</a><a href="#tahap">Tahapan</a>
+</div></nav>
+
+<section class="band" id="inti"><div class="in">
+  <h2>Website ini bekerja untuk tiga hal</h2>
+  <div class="sum">
+    <div><b>Membuktikan lewat karya</b>Video dokumenter dan kampanye tampil paling depan, bisa ditonton langsung dari kartunya. Karya bicara sebelum profil.</div>
+    <div><b>Mengundang kerja sama</b>Pengunjung utamanya organisasi masyarakat sipil, lembaga dan kolaborator yang mencari campaigner. Setiap halaman berujung ke Kontak.</div>
+    <div><b>Menyimpan tulisan sendiri</b>Tulisan lapangan seperti "Terusir Secara Pelan-Pelan" punya halaman sendiri di domain Ardi, tidak tergantung blog lain.</div>
+  </div>
+  <div class="warn"><p><b>Satu kalimat positioning (usulan, boleh diganti):</b> Creative Campaigner yang mengubah isu publik menjadi video dan kampanye yang bisa dipahami banyak orang. Kalimat ini disusun dari pengalaman yang Ardi sebut; silakan koreksi nadanya.</p></div>
+</div></section>
+
+<section class="band alt" id="peta"><div class="in">
+  <h2>Enam halaman publik, satu pintu admin</h2>
+  <p>Kotak bergaris putus-putus adalah halaman baru yang diusulkan; sisanya sudah dibuat di versi Next.js + Payload.</p>
+  <div class="map">
+    <div class="pg"><code>/</code><b>Beranda</b><p>Ringkasan semua: profil, 3 video, tulisan unggulan, layanan, tentang, kontak.</p></div>
+    <div class="pg"><code>/video</code><b>Video</b><p>Semua karya video, diurutkan manual dari dasbor.</p></div>
+    <div class="pg new"><code>/video/judul-video</code><b>Detail video</b><p>Usulan baru: video diputar di halaman, plus cerita di balik produksi dan peran Ardi.</p></div>
+    <div class="pg"><code>/tulisan</code><b>Tulisan</b><p>Semua tulisan yang sudah dipublikasikan, terbaru di atas.</p></div>
+    <div class="pg"><code>/tulisan/judul</code><b>Artikel</b><p>Halaman baca: sampul, isi, tanggal. Bisa mengarah ke tautan luar.</p></div>
+    <div class="pg new"><code>/tentang</code><b>Tentang & CV</b><p>Usulan baru: profil lengkap, riwayat kerja, pendidikan. Hanya diisi fakta dari Ardi.</p></div>
+    <div class="pg adm"><code>/admin</code><b>Dasbor</b><p>Hanya untuk Ardi. Semua isi di atas diatur dari sini.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="beranda"><div class="in">
+  <h2>Beranda dibaca dari atas ke bawah dalam tujuh langkah</h2>
+  <ol class="steps">
+    <li><div><b>Pembuka</b><span>Nama, peran "Creative Campaigner", satu kalimat ringkasan, foto, tombol "Lihat karya" dan "Hubungi saya".</span></div></li>
+    <li><div><b>Video pilihan</b><span>Tiga kartu video dengan sampul YouTube otomatis, jenis, tahun dan peran. Tautan ke semua video.</span></div></li>
+    <li><div><b>Tulisan</b><span>Satu tulisan unggulan lebar ("Terusir Secara Pelan-Pelan"), lalu tulisan terbaru.</span></div></li>
+    <li><div><b>Layanan</b><span>Kampanye kreatif, produksi video, pengelolaan media sosial.</span></div></li>
+    <li><div><b>Tentang</b><span>Pengalaman di organisasi masyarakat sipil, paralegal di LBH Makassar, studi hukum di STH Indonesia Jentera, pendiri Jejak Sistem.</span></div></li>
+    <li><div><b>Kontak</b><span>Email, Instagram, LinkedIn. Bagian ini otomatis tersembunyi selama belum ada isinya.</span></div></li>
+    <li><div><b>Kaki halaman</b><span>Nama dan tahun. Tanpa alamat atau nomor contoh dari templat.</span></div></li>
+  </ol>
+</div></section>
+
+<section class="band alt" id="dasbor"><div class="in">
+  <h2>Semua isi diatur dari lima menu dasbor</h2>
+  <p>Ardi mengisi formulir, bukan kode. Kolom bertanda * wajib diisi.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Menu dasbor</th><th>Isian</th><th>Tampil di</th><th>Catatan</th></tr></thead>
+    <tbody>
+      <tr><td>Profil &amp; Kontak</td><td>Nama*, peran, ringkasan, foto, paragraf tentang, Jejak Sistem, email, Instagram, LinkedIn, blog lama</td><td>Beranda, Tentang, Kontak</td><td>Satu halaman isian dengan tab</td></tr>
+      <tr><td>Video</td><td>Judul*, jenis, tahun, peran, ringkasan, tautan YouTube/Instagram*, urutan</td><td>Beranda, /video</td><td>Angka urutan kecil tampil duluan</td></tr>
+      <tr><td>Tulisan</td><td>Judul*, ringkasan, sampul, isi, tautan luar, tempat terbit, tanggal, unggulan</td><td>Beranda, /tulisan, halaman artikel</td><td>Ada draf; tampil setelah "Publikasikan"</td></tr>
+      <tr><td>Layanan</td><td>Judul*, deskripsi, urutan</td><td>Beranda</td><td>Sudah terisi 3 layanan</td></tr>
+      <tr><td>Gambar</td><td>Berkas gambar, keterangan gambar*</td><td>Dipakai foto dan sampul</td><td>Keterangan untuk pembaca tunanetra</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section class="band" id="visual"><div class="in">
+  <h2>Tiga arah visual; saran memakai A</h2>
+  <p>A sudah dipakai di versi yang berjalan sekarang, jadi paling cepat. B dan C bisa dipasang dengan mengganti warna dan huruf saja; susunan halaman tetap sama.</p>
+  <div class="dirs">
+    <article class="dir">
+      <div class="pv dA"><div><h4>Ardiansyah K</h4><em>Creative Campaigner</em></div><div class="sw"><i style="background:#faf8f5"></i><i style="background:#1c1a17"></i><i style="background:#c2410c"></i><i style="background:#f1ede6"></i></div></div>
+      <div class="tx"><span class="pick">Saran</span><h3>A · Catatan lapangan</h3><p>Hangat dan membumi: putih gading, tinta gelap, oranye tanah. Huruf Space Grotesk + Inter.</p><p>Cocok untuk dokumenter dan cerita warga; ramah dibaca lama.</p></div>
+    </article>
+    <article class="dir">
+      <div class="pv dB"><div><h4>Ardiansyah K</h4><em>Creative Campaigner</em></div><div class="sw"><i style="background:#ffffff"></i><i style="background:#0a0a0a"></i><i style="background:#d7261e"></i><i style="background:#ededed"></i></div></div>
+      <div class="tx"><h3>B · Ruang redaksi</h3><p>Tegas seperti media investigasi: hitam-putih dengan satu merah. Huruf Archivo.</p><p>Cocok bila ingin terlihat lebih keras dan advokatif.</p></div>
+    </article>
+    <article class="dir">
+      <div class="pv dC"><div><h4>Ardiansyah K</h4><em>Creative Campaigner</em></div><div class="sw"><i style="background:#1f3b34"></i><i style="background:#f3efe4"></i><i style="background:#e2b04a"></i><i style="background:#2c524a"></i></div></div>
+      <div class="tx"><h3>C · Tanah dan air</h3><p>Hijau tua dan kuning kunyit; judul berkait Fraunces. Lebih tenang dan sinematik.</p><p>Cocok bila karya banyak bertema lingkungan dan ruang hidup.</p></div>
+    </article>
+  </div>
+  <p class="note" style="margin-top:14px">Semua arah: terang dan gelap mengikuti perangkat, teks minimal 16px, uji di layar ponsel 360px.</p>
+</div></section>
+
+<section class="band alt" id="bahan"><div class="in">
+  <h2>Delapan bahan yang hanya bisa datang dari Ardi</h2>
+  <div class="need">
+    <div><b>Foto Ardi</b><span>Potret tegak, sekitar 800×1000 px</span></div>
+    <div><b>Tiga video</b><span>Judul, jenis, tahun, peran, tautan</span></div>
+    <div><b>Tulisan</b><span>Isi atau tautan "Terusir Secara Pelan-Pelan" + tulisan lain</span></div>
+    <div><b>Kontak</b><span>Email, Instagram, LinkedIn</span></div>
+    <div><b>Jejak Sistem</b><span>Satu kalimat deskripsi</span></div>
+    <div><b>Kalimat positioning</b><span>Setuju dengan usulan di atas, atau versi sendiri</span></div>
+    <div><b>Arah visual</b><span>A, B atau C</span></div>
+    <div><b>Bahan halaman Tentang & CV</b><span>Riwayat kerja dan pendidikan, bila halaman ini disetujui</span></div>
+  </div>
+</div></section>
+
+<section class="band" id="tahap"><div class="in">
+  <h2>Empat tahap; yang berbayar baru di tahap tiga</h2>
+  <ol class="steps">
+    <li><div><b>Jalan di komputer Ardi</b><span>Pasang Node.js, unduh proyek, buat akun admin. Gratis. Sedang berjalan: menunggu Langkah 1.</span></div></li>
+    <li><div><b>Isi konten lewat dasbor</b><span>Masukkan bahan di atas, pilih arah visual, setujui halaman baru. Gratis.</span></div></li>
+    <li><div><b>Pilih tempat tayang</b><span>Next.js + Payload butuh server dan database yang terus menyala. Pilihan dan biayanya dibandingkan dulu, lalu diputuskan Ardi.</span></div></li>
+    <li><div><b>Domain dan tayang</b><span>Beli domain (saran: .com di Cloudflare, sekitar US$11/tahun per Desember 2026) dan sambungkan. Tidak bisa dibatalkan, jadi menunggu persetujuan.</span></div></li>
+  </ol>
+  <div class="warn"><p>Belum ada yang dipublikasikan atau dibeli. Setiap langkah yang berbayar atau tidak bisa dibatalkan menunggu persetujuan Ardi.</p></div>
+</div></section>
+
+</body>
+</html>
