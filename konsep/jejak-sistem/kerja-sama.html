@@ -301,19 +301,68 @@ header li a{padding:18px max(4.5vw,20px);width:100%}
 <ul><li><a href="tentang.html">Tentang kami</a></li><li><a href="kerjakan.html">Apa yang kami kerjakan</a></li><li><a href="bergabung.html">Bergabung</a></li><li><a href="bantuan.html">Bantuan</a></li><li class="cta"><a href="kerja-sama.html">Kerja sama</a></li></ul>
 </header>
 
-<section class="phead pad"><svg class="pnet" aria-hidden="true"></svg><span class="mono crumb"><a href="index.html">Beranda</a> / Kerja sama</span><h1 class="rv">Bekerja sama<br>lewat Jejak Lab</h1><p class="rv">Layanan untuk organisasi, terpisah dari keputusan editorial media.</p></section>
-<!-- JEJAK LAB -->
-<section class="lab terang" id="lab">
-<div class="lrow">
-<div><p class="lead">Jejak Lab membantu organisasi memperjelas isu atau program yang sulit dipahami audiens, lalu menerjemahkannya menjadi kampanye dan konten yang relevan.</p><span class="btn ln off" aria-disabled="true">Email resmi menyusul</span>
-<p class="indep">Jejak Lab adalah merek jasa kreatif. Media Jejak Sistem memiliki identitas dan keputusan editorial tersendiri.</p></div>
-<div><ul class="svc">
-<li><b>Kampanye Kreatif Terintegrasi</b><span>Menghubungkan strategi, pesan, dan aset sesuai kebutuhan.</span></li>
-<li><b>Content &amp; Storytelling</b><span>Mengolah bahan menjadi narasi dan konten yang relevan.</span></li>
-<li><b>Creative Video Production</b><span>Pengembangan video sesuai scope, bahan, dan kebutuhan produksi.</span></li>
-</ul>
-<span class="note"><b>Catatan:</b> teks dari "Profil dan Portofolio Jejak Lab". Harga tidak ditampilkan. Bagian ini meniru "Partner with us" Kurzgesagt. Perlu email atau formulir kontak resmi.</span></div>
-</div>
+<style>
+.lbrand{display:inline-block;margin-top:22px;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;border:2px solid var(--navy);border-radius:99px;padding:6px 12px;color:var(--navy)}
+.nilai{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-bottom:2px solid var(--navy)}
+.nilai>div{padding:56px max(2.6vw,20px) 64px}
+.nilai>div+div{border-left:2px solid var(--navy)}
+.nilai .k{font:500 12px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--orange);display:block;margin-bottom:16px}
+.nilai h3{font-size:clamp(22px,2vw,28px);letter-spacing:-.02em}
+.nilai p{color:var(--muted);font-size:16px;margin:12px 0 0}
+.lsvc{background:var(--navy);color:var(--ivory);padding-block:90px}
+.lsvc h2,.fase h2,.mulai h2{font-size:clamp(36px,4.4vw,64px);letter-spacing:-.03em;line-height:1}
+.lsvc ol{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.lsvc li{border-top:2px solid #ffffff40;padding-top:22px}
+.lsvc li b{display:block;font-size:22px;letter-spacing:-.01em}
+.lsvc li span{color:#c3cfe6;font-size:15.5px;display:block;margin-top:10px}
+.lsvc .n{font:500 12px "IBM Plex Mono",monospace;color:#9fb2d8;display:block;margin-bottom:12px}
+.fase{padding-block:90px;border-bottom:2px solid var(--navy)}
+.ftab{display:flex;flex-wrap:wrap;gap:10px;margin:40px 0 0}
+.ftab button{font:500 12.5px "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;border:2px solid var(--navy);background:transparent;color:var(--navy);border-radius:99px;padding:10px 16px;cursor:pointer}
+.ftab button[aria-selected=true]{background:var(--navy);color:var(--ivory)}
+.fpanel{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:start;margin-top:36px;padding-top:36px;border-top:2px solid var(--navy)}
+.fpanel .no{font-size:clamp(70px,9vw,140px);font-weight:700;line-height:.8;color:var(--orange);letter-spacing:-.04em}
+.fpanel h3{font-size:clamp(28px,3vw,44px);letter-spacing:-.02em}
+.fpanel p{font-size:clamp(18px,1.6vw,23px);line-height:1.4;max-width:40ch;margin:14px 0 0}
+.mulai{background:var(--ivory2);padding-block:90px;display:grid;grid-template-columns:1fr 1fr;gap:50px}
+.mulai ul{margin:22px 0 0;padding-left:20px}
+.mulai li{margin:8px 0;font-size:17px}
+.mulai p{color:var(--muted)}
+.mulai .box{border-top:2px solid var(--navy);padding-top:26px}
+.mulai .btn{margin-top:26px}
+@media (max-width:860px){.nilai,.lsvc ol,.mulai{grid-template-columns:1fr}.nilai>div+div{border-left:0;border-top:2px solid var(--navy)}.fpanel{grid-template-columns:1fr;gap:10px}}
+</style>
+<section class="phead pad"><svg class="pnet" aria-hidden="true"></svg><span class="mono crumb"><a href="index.html">Beranda</a> / Kerja sama</span><h1 class="rv">Mari bekerja<br>sama.</h1><p class="rv">Jejak Lab membantu organisasi memperjelas isu atau program yang sulit dipahami audiens, lalu menerjemahkannya menjadi kampanye dan konten yang relevan.</p><span class="lbrand rv">Jejak Lab · jasa kreatif PT Jejak Sistem Indonesia</span></section>
+
+<section class="nilai pad">
+<div class="rv"><span class="k">Cara kami memulai</span><h3>Berangkat dari kebutuhan komunikasi</h3><p>Siapa audiensnya, apa yang perlu dipahami, dan apa langkah berikutnya. Dari sana, arah pesan, naskah, visual serta produksi disusun sesuai tujuan dan scope pekerjaan.</p></div>
+<div class="rv"><span class="k">Bukti dan keterbukaan</span><h3>Tidak mengklaim tanpa data</h3><p>Kami membedakan karya, persetujuan, publikasi dan hasil komunikasi. Tanpa data yang sesuai, kami tidak mengklaim pemahaman meningkat.</p></div>
+<div class="rv"><span class="k">Bekerja dengan tim institusi</span><h3>Dibicarakan sejak awal</h3><p>Tujuan, hasil kerja, revisi, waktu persetujuan, distribusi dan evaluasi dibicarakan sejak awal. Kedalaman riset dan produksi mengikuti scope.</p></div>
+</section>
+
+<section class="lsvc pad">
+<h2 class="rv">Layanan</h2>
+<ol>
+<li class="rv"><span class="n">01</span><b>Kampanye Kreatif Terintegrasi</b><span>Menghubungkan strategi, pesan dan aset yang dipilih sesuai kebutuhan.</span></li>
+<li class="rv"><span class="n">02</span><b>Content &amp; Storytelling</b><span>Mengolah bahan menjadi narasi dan konten yang relevan.</span></li>
+<li class="rv"><span class="n">03</span><b>Creative Video Production</b><span>Pengembangan video sesuai scope, bahan, kapasitas dan kebutuhan produksi.</span></li>
+</ol>
+</section>
+
+<section class="fase pad">
+<h2 class="rv">Dari masalah<br>menuju karya</h2>
+<div class="ftab" role="tablist"><button type="button" role="tab" aria-selected="true" data-i="0">Tahap 1 · Memahami</button><button type="button" role="tab" aria-selected="false" data-i="1">Tahap 2 · Merumuskan</button><button type="button" role="tab" aria-selected="false" data-i="2">Tahap 3 · Membuat</button><button type="button" role="tab" aria-selected="false" data-i="3">Tahap 4 · Memeriksa</button><button type="button" role="tab" aria-selected="false" data-i="4">Tahap 5 · Meninjau</button></div>
+<div class="fpanel" id="fpanel"><span class="no">01</span><div><h3>Memahami</h3><p>Apa persoalan komunikasi, siapa audiens utama dan bahan apa yang dapat dipercaya?</p></div></div>
+<script>(function(){var F=[["Memahami", "Apa persoalan komunikasi, siapa audiens utama dan bahan apa yang dapat dipercaya?"], ["Merumuskan", "Apa satu pesan yang perlu dipahami dan alasan memilih pendekatan kreatif?"], ["Membuat", "Karya apa yang diperlukan, berapa jumlah/formatnya dan siapa yang menyetujui?"], ["Memeriksa", "Apakah sesuai brief, faktanya benar, tampilannya terbaca dan hak penggunaannya jelas?"], ["Meninjau", "Bukti apa yang tersedia tentang penggunaan dan pemahaman pesan? Apa yang belum dapat disimpulkan?"]];var bs=document.querySelectorAll('.ftab button'),p=document.getElementById('fpanel');bs.forEach(function(b){b.addEventListener('click',function(){var i=+b.dataset.i;bs.forEach(function(x){x.setAttribute('aria-selected',x===b)});p.innerHTML='<span class="no">0'+(i+1)+'</span><div><h3>'+F[i][0]+'</h3><p>'+F[i][1]+'</p></div>';});});})();</script>
+</section>
+
+<section class="mulai pad">
+<div class="rv"><h2>Mari<br>bicara</h2><p style="margin-top:20px;font-size:18px">Kita mulai dengan diskusi kebutuhan singkat, lalu menilai kecocokan scope, kemampuan dan waktu. Bila sesuai, Jejak Lab menyusun penawaran dengan hasil kerja, revisi, jadwal, hak penggunaan serta pembayaran yang jelas.</p><span class="btn nv off" aria-disabled="true">Email resmi menyusul</span></div>
+<div class="box rv"><span class="mono">Informasi awal yang membantu</span>
+<ul><li>Program atau isu yang ingin dikomunikasikan.</li><li>Audiens utama dan apa yang perlu mereka pahami.</li><li>Hasil kerja atau kanal yang dibutuhkan serta waktu yang dituju.</li><li>Bahan yang telah tersedia, proses persetujuan dan kisaran anggaran bila dapat dibagikan.</li></ul>
+<p style="margin-top:22px"><b>Bentuk penugasan awal.</b> Contoh penugasan terbatas: strategi pesan untuk satu program dan satu audiens utama, dilanjutkan empat aset visual statis. Proyek lain, retainer serta produksi khusus dihitung dari briefnya masing-masing.</p>
+<p style="margin-top:22px;font-size:14px">Jejak Lab adalah merek jasa kreatif di bawah PT Jejak Sistem Indonesia. Media Jejak Sistem memiliki identitas dan keputusan editorial tersendiri.</p>
+<span class="note"><b>Catatan:</b> meniru halaman "Sponsors" kurzgesagt.org. Bagian "Featured projects" dan daftar mitra sengaja belum dipasang: contoh di profil Jejak Lab masih simulasi, dan nama klien tidak boleh ditampilkan tanpa izin.</span></div>
 </section>
 
 <section class="nl pad">
