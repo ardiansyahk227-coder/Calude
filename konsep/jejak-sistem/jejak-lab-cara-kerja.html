@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jejak Lab · Cara kerja</title>
+<link rel="icon" type="image/png" href="logo-ikon.png">
+<meta name="description" content="Lima tahap kerja Jejak Lab dan batas yang dijaga antara jasa kreatif dan media Jejak Sistem.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jejak Lab">
+<meta property="og:title" content="Jejak Lab · Cara kerja">
+<meta property="og:description" content="Lima tahap kerja Jejak Lab dan batas yang dijaga antara jasa kreatif dan media Jejak Sistem.">
+<meta property="og:image" content="og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="Jejak Lab · Cara kerja, bagian jasa kreatif di website Jejak Sistem.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--navy:#0c2a5c;--navy2:#081d42;--navy3:#14397a;--ivory:#f6f1e6;--ivory2:#ebe3d3;--orange:#f26a2e;--ink:#0b1a33;--muted:#556176}
+:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ivory);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+p{margin:0 0 1em;max-width:60ch}
+h1,h2,h3{margin:0;font-weight:700;line-height:.95;letter-spacing:-.03em}
+.giant{font-size:clamp(56px,9.6vw,150px)}
+.big{font-size:clamp(46px,7vw,108px)}
+h3{font-size:26px;letter-spacing:-.015em;line-height:1.1}
+.mono{font:500 12.5px/1.5 "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase}
+.pad{padding-inline:max(4.5vw,20px)}
+.o{color:var(--orange)}
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:99px;padding:15px 28px;font-weight:700;font-size:16px;text-decoration:none;border:2px solid transparent;transition:transform .2s,background .2s,color .2s}
+.btn::after{content:"→";transition:transform .2s}
+.btn:hover::after{transform:translateX(4px)}
+.btn.or{background:var(--orange);color:#fff}
+.btn.nv{background:var(--navy);color:var(--ivory)}
+.btn.ln{border-color:currentColor}
+/* catatan */
+.dbar{position:fixed;z-index:40;right:12px;bottom:12px;background:#0b1a33e6;backdrop-filter:blur(6px);color:#e8ecf5;font:12px "IBM Plex Mono",monospace;border-radius:99px;padding:8px 14px;display:flex;gap:10px;align-items:center}
+.dbar b{color:var(--orange)}
+.dbar label{display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+.note{display:none;background:#fff4b8;color:#4a3d00;border-left:4px solid #e0b400;padding:10px 14px;font:13px/1.5 system-ui,sans-serif;max-width:560px;margin-top:20px;letter-spacing:0;text-transform:none}
+.note b{color:#2a2200}
+body.show-notes .note{display:block}
+/* nav */
+header{position:sticky;top:0;z-index:30;background:var(--ivory);border-bottom:2px solid var(--navy);display:flex;justify-content:space-between;align-items:stretch}
+.brand{display:flex;align-items:center;padding:12px max(4.5vw,20px)}
+.brand img{height:38px;width:auto;display:block}
+header ul{display:flex;list-style:none;margin:0;padding:0}
+header li{display:flex;border-left:2px solid var(--navy)}
+header li a{display:flex;align-items:center;padding:0 22px;font:500 12.5px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--navy)}
+header li a:hover{background:var(--ivory2)}
+header li.cta a{background:var(--navy);color:var(--ivory)}
+@media (max-width:980px){header ul li:not(.cta){display:none}}
+/* hero */
+.hero{position:relative;background:var(--navy2);color:var(--ivory);min-height:calc(100svh - 64px);display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.hero svg#net{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#081d42 0,#081d42cc 30%,#081d4200 65%),linear-gradient(90deg,#081d42cc 0,#081d4200 55%);pointer-events:none}
+.hero .in{width:100%;padding-block:0 9vh}
+.hero .mono{color:#9fb2d8}
+.hero h1{margin-top:22px;max-width:11ch}
+.hero .row{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;flex-wrap:wrap;margin-top:30px}
+.hero p{font-size:clamp(19px,1.6vw,24px);line-height:1.35;margin:0;max-width:30ch;color:#dfe6f4}
+.hero .btns{display:flex;gap:12px;flex-wrap:wrap}
+.net-l{stroke:#3f63a8;stroke-width:1;fill:none}
+.net-l.hot{stroke:var(--orange);stroke-width:1.6}
+.net-n{fill:#6f8fcf}
+.net-n.hot{fill:var(--orange)}
+/* reveal */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+/* metode */
+.metode{padding-block:110px 100px;border-bottom:2px solid var(--navy)}
+.metode .mono{color:var(--muted)}
+.steps{list-style:none;margin:40px 0 0;padding:0;border-top:2px solid var(--navy)}
+.steps li{display:grid;grid-template-columns:90px 1fr auto;gap:20px;align-items:center;padding:26px 0;border-bottom:2px solid var(--navy)}
+.steps .n{font:500 14px "IBM Plex Mono",monospace;color:var(--muted)}
+.steps .t{font-weight:700;font-size:clamp(34px,5.4vw,82px);line-height:1;letter-spacing:-.035em;color:var(--navy)}
+
+.steps .d{font-size:15px;color:var(--muted);max-width:30ch;text-align:right}
+@media (max-width:760px){.steps li{grid-template-columns:50px 1fr}.steps .d{grid-column:2;text-align:left}}
+/* ekosistem */
+.head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:24px;padding-block:100px 50px}
+.head p{margin:0;max-width:42ch;color:var(--muted)}
+.eco{display:grid;grid-template-columns:repeat(3,1fr);border-block:2px solid var(--navy)}
+.eco a{display:flex;flex-direction:column;text-decoration:none;min-height:440px;position:relative}
+.eco a+a{border-left:2px solid var(--navy)}
+.eco .art{height:220px;border-bottom:2px solid var(--navy);overflow:hidden}
+.eco .art svg{width:100%;height:100%;display:block}
+.eco .t{padding:28px max(2.6vw,20px) 40px;flex:1}
+.eco .st{display:inline-block;margin-bottom:14px;padding:4px 12px;border-radius:99px;font:500 11.5px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase}
+.eco p{font-size:15.5px;margin-top:12px}
+.eco a::after{content:"→";position:absolute;right:26px;bottom:26px;font-size:24px}
+.e1{background:var(--navy);color:var(--ivory)}.e1 .st{background:var(--ivory);color:var(--navy)}
+.e2{background:var(--ivory2)}.e2 .st{background:var(--navy);color:var(--ivory)}
+.e3{background:var(--navy3);color:var(--ivory)}.e3 .st{background:#ffffff22;color:var(--ivory)}
+@media (max-width:880px){.eco{grid-template-columns:1fr}.eco a+a{border-left:0;border-top:2px solid var(--navy)}.eco a{min-height:0}}
+/* seri */
+.seri{background:var(--navy2);color:var(--ivory)}
+.seri .head p{color:#a9b8d6}
+.sgrid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:24px;padding-bottom:100px}
+.scard{text-decoration:none;display:flex;flex-direction:column;background:#0f2a5a;border:1px solid #ffffff1f;border-radius:20px;overflow:hidden;transition:transform .25s,border-color .25s}
+.scard:hover{transform:translateY(-4px);border-color:var(--orange)}
+.scard .frame{aspect-ratio:16/10;position:relative;background:#0a2147;overflow:hidden;border-bottom:1px solid #ffffff1f}
+.scard .frame svg{position:absolute;inset:0;width:100%;height:100%}
+.scard .frame .tag{position:absolute;left:16px;top:16px;font:500 11px "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;background:var(--ivory);color:var(--navy);padding:4px 10px;border-radius:99px}
+.scard .frame .soon{position:absolute;left:16px;bottom:14px;font:12px "IBM Plex Mono",monospace;color:#9fb2d8}
+.scard .c{padding:22px 24px 26px}
+.scard h3{font-size:28px}
+.scard p{font-size:15px;color:#c3cfe6;margin:10px 0 0}
+.scard small{display:block;margin-top:14px;font:12px "IBM Plex Mono",monospace;color:#8ea2c9;text-transform:uppercase;letter-spacing:.06em}
+@media (max-width:960px){.sgrid{grid-template-columns:1fr}}
+/* wilayah */
+.wil{display:grid;grid-template-columns:1fr 1.1fr;gap:50px;align-items:center;padding-block:110px;border-bottom:2px solid var(--navy)}
+.wmap{width:100%;max-width:560px;justify-self:center}
+.wmap svg{width:100%;height:auto;display:block;overflow:visible}
+.wn{cursor:pointer}
+.wn circle{fill:var(--ivory);stroke:var(--navy);stroke-width:2;transition:fill .2s}
+.wn text{font:700 15px Figtree,sans-serif;fill:var(--navy);text-anchor:middle;pointer-events:none}
+.wn:hover circle,.wn.act circle,.wn:focus-visible circle{fill:var(--navy)}
+.wn:hover text,.wn.act text,.wn:focus-visible text{fill:var(--ivory)}
+.wn:focus{outline:none}
+.wl{stroke:var(--navy);stroke-width:1.5;stroke-dasharray:4 5}
+.wl.act{stroke:var(--orange);stroke-width:2.5;stroke-dasharray:none}
+.winfo{margin-top:26px;border-top:2px solid var(--navy);padding-top:18px;min-height:120px}
+.winfo b{display:block;font-size:26px;letter-spacing:-.02em}
+.winfo p{color:var(--muted);margin-top:6px}
+@media (max-width:900px){.wil{grid-template-columns:1fr}}
+/* manifesto */
+.mani{background:var(--ivory2);padding-block:120px;border-bottom:2px solid var(--navy)}
+.mani .lines{max-width:980px}
+.mani .lines p{font-size:clamp(24px,2.7vw,40px);line-height:1.25;letter-spacing:-.015em;font-weight:500;max-width:none;margin:0 0 .55em;color:var(--navy)}
+.mani .lines p.dim{color:#8592a8}
+.mani .sig{margin-top:30px}
+.tim{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:56px;max-width:980px}
+.person{display:grid;grid-template-columns:84px 1fr;gap:18px;align-items:center;border-top:2px solid var(--navy);padding-top:18px}
+.person .ph{aspect-ratio:1;border-radius:50%;background:#0a2147;display:grid;place-items:center;font:11px "IBM Plex Mono",monospace;color:#8ea2c9}
+.person b{display:block;font-size:20px;color:var(--navy)}
+.person small{font:12.5px "IBM Plex Mono",monospace;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.person p{font-size:15px;color:var(--muted);margin:6px 0 0}
+@media (max-width:760px){.tim{grid-template-columns:1fr}}
+/* prinsip */
+.prin{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:2px solid var(--navy)}
+.prin div{padding:50px max(2.6vw,20px) 60px}
+.prin div+div{border-left:2px solid var(--navy)}
+.prin .mono{color:var(--muted)}
+.prin h3{margin:12px 0 12px}
+.prin p{font-size:15.5px;color:var(--muted)}
+@media (max-width:880px){.prin{grid-template-columns:1fr}.prin div+div{border-left:0;border-top:2px solid var(--navy)}}
+/* lab */
+.lab{background:var(--navy);color:var(--ivory);position:relative;overflow:hidden}
+.lab .head p{color:#b9c6e0}
+.lrow{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #ffffff30}
+.lrow>div{padding:56px max(4.5vw,20px) 90px}
+.lrow>div+div{border-left:1px solid #ffffff30}
+.lrow p.lead{font-size:clamp(20px,1.8vw,26px);line-height:1.35;max-width:34ch}
+.svc{list-style:none;padding:0;margin:0}
+.svc li{padding:20px 0;border-bottom:1px solid #ffffff30}
+.svc li:first-child{border-top:1px solid #ffffff30}
+.svc b{display:block;font-size:21px;letter-spacing:-.01em}
+.svc span{color:#b9c6e0;font-size:15.5px}
+.indep{margin-top:26px;font-size:14px;color:#9fb2d8;max-width:46ch}
+@media (max-width:860px){.lrow{grid-template-columns:1fr}.lrow>div+div{border-left:0;border-top:1px solid #ffffff30}}
+/* ikuti */
+.ikuti{padding-block:90px;display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;border-bottom:2px solid var(--navy)}
+.ikuti .chan{display:flex;gap:10px;flex-wrap:wrap}
+.ikuti .chan a{border:2px solid var(--navy);border-radius:99px;padding:12px 20px;text-decoration:none;font-weight:700;color:var(--navy)}
+.ikuti .chan a:hover{background:var(--navy);color:var(--ivory)}
+.ikuti .chan small{font:12px "IBM Plex Mono",monospace;color:var(--muted);margin-left:6px}
+footer{background:var(--navy2);color:#9fb2d8;padding-block:50px 46px;display:grid;grid-template-columns:auto 1fr auto;gap:30px;align-items:end}
+footer img{height:44px;width:auto;display:block}
+footer .tl{color:var(--ivory);font-weight:600;font-size:18px}
+footer nav{display:flex;gap:22px;flex-wrap:wrap;justify-content:flex-end}
+@media (max-width:760px){footer{grid-template-columns:1fr}footer nav{justify-content:flex-start}}
+.phead{background:var(--ivory2);border-bottom:2px solid var(--navy);padding-block:80px 70px}
+.phead .crumb{color:var(--muted)}
+.phead .crumb a{text-decoration:none}
+.phead h1{font-size:clamp(52px,8vw,124px);margin-top:20px;color:var(--navy)}
+.phead p{font-size:clamp(18px,1.5vw,22px);color:var(--muted);margin:22px 0 0;max-width:46ch}
+header li.cur a{background:var(--ivory2);box-shadow:inset 0 -4px 0 var(--navy)}
+.more{display:flex;justify-content:flex-end;padding:40px 0 0}
+.more a{font:500 13px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border-bottom:2px solid currentColor;padding-bottom:4px}
+.pad-b{padding-bottom:100px}
+.burger{display:none;align-items:center;gap:10px;border:0;border-left:2px solid var(--navy);background:none;padding:0 22px;font:500 12.5px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--navy);cursor:pointer}
+.burger i{display:block;width:20px;height:2px;background:currentColor;box-shadow:0 6px 0 currentColor,0 -6px 0 currentColor}
+@media (max-width:980px){
+header{flex-wrap:wrap}
+.burger{display:flex}
+header ul li:not(.cta){display:flex}
+header ul{display:none;order:3;flex-basis:100%;flex-direction:column;border-top:2px solid var(--navy)}
+header.open ul{display:flex}
+header li{border-left:0;border-bottom:1px solid #0c2a5c33}
+header li a{padding:18px max(4.5vw,20px);width:100%}
+}
+/* jaring kepala halaman */
+.phead{position:relative;overflow:hidden;isolation:isolate}
+.phead .pnet{position:absolute;right:0;top:0;width:min(58%,760px);height:100%;z-index:-1}
+@media (max-width:760px){.phead .pnet{width:100%;opacity:.35}}
+.pnl{stroke:#0c2a5c;stroke-width:1;opacity:.25}
+.pnn{fill:#0c2a5c;opacity:.45}
+/* filter karya */
+.filt{display:flex;gap:8px;flex-wrap:wrap;padding-top:60px}
+.filt button{font:500 12px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;border:1.5px solid #ffffff55;background:none;color:var(--ivory);border-radius:99px;padding:9px 14px;cursor:pointer}
+.filt button.on{background:var(--ivory);color:var(--navy);border-color:var(--ivory)}
+.kosong{display:none;padding-block:40px 100px;margin:0;color:#b9c6e0;font-size:19px}
+.seri.empty .sgrid{display:none}.seri.empty .kosong{display:block}
+.winfo a{display:inline-block;margin-top:10px;font:500 12.5px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--navy)}
+/* halaman cerita */
+.cer{background:var(--navy2);color:var(--ivory);padding-block:60px 80px}
+.cer .crumb{color:#9fb2d8}.cer .crumb a{text-decoration:none}
+.cer .meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.cer .meta span{font:500 11.5px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;border:1.5px solid #ffffff44;border-radius:99px;padding:5px 12px;color:#cdd7ea}
+.cer h1{font-size:clamp(40px,5.6vw,84px);margin-top:20px;max-width:18ch}
+.vid{margin-top:40px;aspect-ratio:16/9;background:#0a2147;border:1px solid #ffffff22;border-radius:16px;position:relative;display:grid;place-items:center}
+.vid .pl{width:84px;height:84px;border-radius:50%;border:2px solid var(--ivory);display:grid;place-items:center;font-size:26px;padding-left:6px}
+.vid small{position:absolute;left:22px;bottom:18px;font:12.5px "IBM Plex Mono",monospace;color:#9fb2d8}
+.cbody{display:grid;grid-template-columns:1.3fr 1fr;gap:60px;padding-block:90px;border-bottom:2px solid var(--navy)}
+.cbody .lead{font-size:clamp(21px,1.9vw,27px);line-height:1.4;color:var(--navy)}
+.lap{list-style:none;padding:0;margin:30px 0 0;border-top:2px solid var(--navy)}
+.lap li{padding:16px 0;border-bottom:1px solid #0c2a5c33;display:grid;grid-template-columns:40px 1fr;gap:10px}
+.lap .n{font:500 13px "IBM Plex Mono",monospace;color:var(--muted)}
+.lap b{color:var(--navy)}
+.src{background:var(--ivory2);padding:30px;border-radius:14px;align-self:start}
+.src ol{margin:16px 0 0;padding-left:20px;color:var(--muted);font-size:15.5px}
+.src li{margin-bottom:10px}
+.kor{margin-top:26px;border-top:2px solid var(--navy);padding-top:16px;font-size:15px;color:var(--muted)}
+@media (max-width:900px){.cbody{grid-template-columns:1fr}}
+.prv{padding-block:70px 100px;max-width:820px}
+.prv h2{font-size:28px;margin:44px 0 12px;color:var(--navy)}
+.prv p{color:var(--muted)}
+.e1 .art{border-bottom-color:#03102a}
+/* cuplikan pendek */
+.teaser{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;padding-block:90px;border-bottom:2px solid var(--navy)}
+.teaser p{font-size:clamp(18px,1.5vw,22px);line-height:1.4;margin:0 0 24px;max-width:40ch}
+.teaser.dk{background:var(--navy);color:var(--ivory);border-bottom:0}
+.teaser.dk p{color:#cdd7ea}
+.teaser.kr{background:var(--ivory2)}
+.teaser.kr p{color:var(--muted)}
+@media (max-width:860px){.teaser{grid-template-columns:1fr}}
+.more.pad{padding-inline:max(4.5vw,20px)}
+/* bergabung */
+.gab{background:var(--ivory2);padding-block:0 100px;border-bottom:2px solid var(--navy)}
+.jobs{list-style:none;margin:0;padding:0;border-top:2px solid var(--navy)}
+.jobs li{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;padding:26px 0;border-bottom:2px solid var(--navy)}
+.jobs b{display:block;font-size:clamp(22px,2.2vw,30px);letter-spacing:-.02em;color:var(--navy)}
+.jobs span{color:var(--muted);font-size:15.5px}
+.jobs em{font:500 11.5px "IBM Plex Mono",monospace;font-style:normal;letter-spacing:.08em;text-transform:uppercase;border:2px solid var(--navy);border-radius:99px;padding:6px 12px;color:var(--navy);white-space:nowrap}
+@media (max-width:640px){.jobs li{grid-template-columns:1fr}.jobs em{justify-self:start}}
+/* tanya */
+.tanya{padding-block:100px;display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+.tanya h2 .dim{color:#8592a8}
+/* faq */
+.faq{padding-block:60px 100px}
+.faq details{border-bottom:2px solid var(--navy);padding:22px 0}
+.faq details:first-child{border-top:2px solid var(--navy)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;font-weight:700;font-size:clamp(20px,2vw,26px);letter-spacing:-.015em;color:var(--navy)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-weight:500;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{color:var(--muted);margin:14px 0 0;max-width:70ch}
+/* newsletter */
+.nl{background:var(--navy);color:var(--ivory);padding-block:70px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.nl p{color:#b9c6e0;margin:12px 0 0}
+.nl form{display:flex;gap:10px;flex-wrap:wrap}
+.nl input{flex:1;min-width:220px;border:2px solid #ffffff55;background:transparent;color:var(--ivory);border-radius:99px;padding:14px 20px;font:inherit}
+.nl button{border:0;cursor:pointer}
+@media (max-width:860px){.nl{grid-template-columns:1fr}}
+/* v2.3 */
+.btn.or{color:var(--ink)}
+.btn.off{opacity:.6;cursor:default}.btn.off::after{content:none}
+.seri.terang{background:var(--ivory);color:var(--ink);border-bottom:2px solid var(--navy)}
+.seri.terang .head p{color:var(--muted)}
+.seri.terang .sgrid{padding-bottom:90px}
+.seri.terang .scard{color:var(--ivory)}
+.head .more{padding:18px 0 0;justify-content:flex-start}
+.lab.terang{background:var(--ivory);color:var(--ink)}
+.lab.terang .lrow{border-top:0}
+.lab.terang .lrow>div+div{border-left-color:var(--navy)}
+.lab.terang .svc li{border-bottom-color:var(--navy)}
+.lab.terang .svc li:first-child{border-top-color:var(--navy)}
+.lab.terang .svc span,.lab.terang .indep{color:var(--muted)}
+.lab.terang .btn.ln{color:var(--navy)}
+.gbinfo{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin-bottom:44px}
+.gbinfo p{margin:0;max-width:44ch;font-size:clamp(18px,1.5vw,22px);line-height:1.4}
+.chan{display:flex;gap:10px;flex-wrap:wrap}
+.chan a{border:2px solid var(--navy);border-radius:99px;padding:12px 20px;text-decoration:none;font-weight:700;color:var(--navy)}
+.chan a:hover{background:var(--navy);color:var(--ivory)}
+
+</style>
+</head>
+<body>
+
+<div class="dbar"><span><b>DUMMY v2</b> · Jejak Lab · Cara kerja</span><label><input type="checkbox" id="tg"> catatan</label></div>
+
+<div class="lbar"><a href="index.html">← Kembali ke Jejak Sistem</a><span>Jasa kreatif PT Jejak Sistem Indonesia</span></div>
+<header class="labhdr">
+<a class="brand" href="jejak-lab.html" aria-label="Jejak Lab"><span class="labmark" style="height:44px;gap:7px"><svg width="22" height="44" viewBox="306.0 248.5 188.8 384.5" aria-hidden="true"><path d="M308.00 323.50 Q308.00 318.00 312.97 315.65L445.83 252.85 Q450.80 250.50 450.80 256.00L450.80 349.50 Q450.80 355.00 446.00 357.68L401.60 382.52 Q396.80 385.20 396.80 390.70L396.80 431.00 Q396.80 436.50 391.76 434.29L313.04 399.71 Q308.00 397.50 308.00 392.00Z" fill="#f26a2e" stroke="#f26a2e" stroke-width="2.5" stroke-linejoin="round"/><path d="M308.00 427.00 Q308.00 421.50 313.05 423.67L407.75 464.33 Q412.80 466.50 412.80 472.00L412.80 494.50 Q412.80 500.00 407.87 502.44L312.93 549.56 Q308.00 552.00 308.00 546.50Z" fill="#f26a2e" stroke="#f26a2e" stroke-width="2.5" stroke-linejoin="round"/><path d="M430.50 482.50 Q430.50 477.00 435.53 479.22L487.77 502.28 Q492.80 504.50 492.80 510.00L492.80 570.50 Q492.80 576.00 487.96 578.61L395.84 628.39 Q391.00 631.00 386.04 628.62L330.46 601.88 Q325.50 599.50 325.50 594.00L325.50 572.50 Q325.50 567.00 330.35 564.41L425.65 513.59 Q430.50 511.00 430.50 505.50Z" fill="#f26a2e" stroke="#f26a2e" stroke-width="2.5" stroke-linejoin="round"/><path d="M414.00 401.00 Q414.00 396.50 418.04 394.52L446.76 380.48 Q450.80 378.50 450.80 383.00L450.80 457.00 Q450.80 461.50 446.71 459.61L418.09 446.39 Q414.00 444.50 414.00 440.00Z" fill="#0c2a5c" stroke="#0c2a5c" stroke-width="2.5" stroke-linejoin="round"/></svg><b style="font-size:19.8px;color:#0c2a5c">Jejak Lab</b></span></a>
+<button class="burger" aria-expanded="false" aria-label="Buka menu" onclick="var h=this.parentNode;h.classList.toggle('open');this.setAttribute('aria-expanded',h.classList.contains('open'))"><i></i>Menu</button>
+<ul><li><a href="jejak-lab.html">Layanan</a></li><li class="cur"><a href="jejak-lab-cara-kerja.html">Cara kerja</a></li><li class="cta"><a href="jejak-lab-mulai.html">Mari bicara</a></li></ul>
+</header>
+
+<style>
+.labmark{display:inline-flex;align-items:center}.labmark svg{display:block}.labmark b{font-weight:700;letter-spacing:-.025em;line-height:1}
+.lhead-logo{display:block;margin:26px 0 6px}
+.lbrand{display:inline-block;margin-top:22px;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;border:2px solid var(--navy);border-radius:99px;padding:6px 12px;color:var(--navy)}
+.nilai{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-bottom:2px solid var(--navy)}
+.nilai>div{padding:56px max(2.6vw,20px) 64px}
+.nilai>div+div{border-left:2px solid var(--navy)}
+.nilai .k{font:500 12px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--orange);display:block;margin-bottom:16px}
+.nilai h3{font-size:clamp(22px,2vw,28px);letter-spacing:-.02em}
+.nilai p{color:var(--muted);font-size:16px;margin:12px 0 0}
+.lsvc{background:var(--navy);color:var(--ivory);padding-block:90px}
+.lsvc h2,.fase h2,.mulai h2{font-size:clamp(36px,4.4vw,64px);letter-spacing:-.03em;line-height:1}
+.lsvc ol{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.lsvc li{border-top:2px solid #ffffff40;padding-top:22px}
+.lsvc li b{display:block;font-size:22px;letter-spacing:-.01em}
+.lsvc li span{color:#c3cfe6;font-size:15.5px;display:block;margin-top:10px}
+.lsvc .n{font:500 12px "IBM Plex Mono",monospace;color:#9fb2d8;display:block;margin-bottom:12px}
+.fase{padding-block:90px;border-bottom:2px solid var(--navy)}
+.ftab{display:flex;flex-wrap:wrap;gap:10px;margin:40px 0 0}
+.ftab button{font:500 12.5px "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;border:2px solid var(--navy);background:transparent;color:var(--navy);border-radius:99px;padding:10px 16px;cursor:pointer}
+.ftab button[aria-selected=true]{background:var(--navy);color:var(--ivory)}
+.fpanel{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:start;margin-top:36px;padding-top:36px;border-top:2px solid var(--navy)}
+.fpanel .no{font-size:clamp(70px,9vw,140px);font-weight:700;line-height:.8;color:var(--orange);letter-spacing:-.04em}
+.fpanel h3{font-size:clamp(28px,3vw,44px);letter-spacing:-.02em}
+.fpanel p{font-size:clamp(18px,1.6vw,23px);line-height:1.4;max-width:40ch;margin:14px 0 0}
+.mulai{background:var(--ivory2);padding-block:90px;display:grid;grid-template-columns:1fr 1fr;gap:50px}
+.mulai ul{margin:22px 0 0;padding-left:20px}
+.mulai li{margin:8px 0;font-size:17px}
+.mulai p{color:var(--muted)}
+.mulai .box{border-top:2px solid var(--navy);padding-top:26px}
+.mulai .btn{margin-top:26px}
+@media (max-width:860px){.nilai,.lsvc ol,.mulai{grid-template-columns:1fr}.nilai>div+div{border-left:0;border-top:2px solid var(--navy)}.fpanel{grid-template-columns:1fr;gap:10px}}
+.siapa{padding-block:90px;border-bottom:2px solid var(--navy)}
+.siapa h2,.batas h2{font-size:clamp(36px,4.4vw,64px);letter-spacing:-.03em;line-height:1}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:44px}
+.trio>div{border-top:2px solid var(--navy);padding-top:22px}
+.trio .k{font:500 12px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:12px}
+.trio b{display:block;font-size:clamp(19px,1.6vw,23px);letter-spacing:-.01em;line-height:1.3}
+.batas{background:var(--navy2);color:var(--ivory);padding-block:90px}
+.batas .trio>div{border-top-color:#ffffff40}
+.batas .trio .k{color:var(--orange)}
+.batas .trio p{color:#c3cfe6;font-size:15.5px;margin:10px 0 0}
+.batas .sub{color:#c3cfe6;max-width:52ch;margin:18px 0 0;font-size:18px}
+@media (max-width:860px){.trio{grid-template-columns:1fr}}
+
+.lbar{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;background:var(--navy2);color:#c3cfe6;padding:9px max(4.5vw,20px);font:500 12px "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase}
+.lbar a{color:var(--ivory);text-decoration:none}.lbar a:hover{text-decoration:underline}
+.labhdr .brand{text-decoration:none}
+.labhdr li.cur a{box-shadow:inset 0 -4px 0 var(--orange)}
+.lfoot a{text-decoration:none}
+.lnext{display:grid;grid-template-columns:1fr 1fr;border-bottom:2px solid var(--navy)}
+.lnext a{display:block;padding:64px max(4.5vw,20px) 70px;text-decoration:none;color:var(--navy)}
+.lnext a+a{border-left:2px solid var(--navy)}
+.lnext a:hover{background:var(--ivory2)}
+.lnext .k{font:500 12px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--orange);display:block;margin-bottom:14px}
+.lnext b{display:block;font-size:clamp(28px,3vw,44px);letter-spacing:-.025em;line-height:1.05}
+.lnext p{color:var(--muted);margin:14px 0 0;max-width:42ch}
+.lnext em{font-style:normal;display:inline-block;margin-top:22px;font-weight:600}
+.lpen{padding-block:70px;border-bottom:2px solid var(--navy);display:grid;grid-template-columns:1fr 1.4fr;gap:50px}
+.lpen h2{font-size:clamp(32px,3.6vw,52px);letter-spacing:-.03em;line-height:1}
+.lpen p{font-size:18px;color:var(--muted);margin:0}
+@media (max-width:600px){.lbar span{display:none}}
+@media (max-width:860px){.lnext,.lpen{grid-template-columns:1fr}.lnext a+a{border-left:0;border-top:2px solid var(--navy)}}
+</style>
+<section class="phead pad"><svg class="pnet" aria-hidden="true"></svg><span class="mono crumb"><a href="jejak-lab.html">Jejak Lab</a> / Cara kerja</span><h1 class="rv">Cara kerja.</h1><p class="rv">Setiap pekerjaan berjalan melalui lima tahap, dari memahami persoalan sampai meninjau hasilnya. Batas antara jasa dan media kami tulis terbuka.</p></section>
+<section class="fase pad">
+<h2 class="rv">Lima tahap<br>kerja</h2>
+<div class="ftab" role="tablist"><button type="button" role="tab" aria-selected="true" data-i="0">Tahap 1 · Memahami</button><button type="button" role="tab" aria-selected="false" data-i="1">Tahap 2 · Merumuskan</button><button type="button" role="tab" aria-selected="false" data-i="2">Tahap 3 · Membuat</button><button type="button" role="tab" aria-selected="false" data-i="3">Tahap 4 · Memeriksa</button><button type="button" role="tab" aria-selected="false" data-i="4">Tahap 5 · Meninjau</button></div>
+<div class="fpanel" id="fpanel"><span class="no">01</span><div><h3>Memahami</h3><p>Apa persoalan komunikasi, siapa audiens utama dan bahan apa yang dapat dipercaya?</p></div></div>
+<script>(function(){var F=[["Memahami", "Apa persoalan komunikasi, siapa audiens utama dan bahan apa yang dapat dipercaya?"], ["Merumuskan", "Apa satu pesan yang perlu dipahami dan alasan memilih pendekatan kreatif?"], ["Membuat", "Karya apa yang diperlukan, berapa jumlah/formatnya dan siapa yang menyetujui?"], ["Memeriksa", "Apakah sesuai brief, faktanya benar, tampilannya terbaca dan hak penggunaannya jelas?"], ["Meninjau", "Bukti apa yang tersedia tentang penggunaan dan pemahaman pesan? Apa yang belum dapat disimpulkan?"]];var bs=document.querySelectorAll('.ftab button'),p=document.getElementById('fpanel');bs.forEach(function(b){b.addEventListener('click',function(){var i=+b.dataset.i;bs.forEach(function(x){x.setAttribute('aria-selected',x===b)});p.innerHTML='<span class="no">0'+(i+1)+'</span><div><h3>'+F[i][0]+'</h3><p>'+F[i][1]+'</p></div>';});});})();</script>
+</section>
+<section class="batas pad">
+<h2 class="rv">Batas yang<br>kami jaga</h2>
+<p class="sub rv">Jejak Lab berada di bawah perusahaan yang sama dengan media Jejak Sistem. Karena itu, batasnya kami tulis terbuka.</p>
+<div class="trio">
+<div class="rv"><span class="k">01</span><b>Kami menolak pekerjaan yang menipu.</b><p>Pekerjaan yang mensyaratkan penipuan, informasi yang diketahui palsu, atau pelanggaran hukum tidak kami kerjakan.</p></div>
+<div class="rv"><span class="k">02</span><b>Klien jasa tidak otomatis diliput.</b><p>Menggunakan jasa Jejak Lab tidak berarti memperoleh liputan media Jejak Sistem.</p></div>
+<div class="rv"><span class="k">03</span><b>Penilaian editorial tidak dijual.</b><p>Kerja sama berbayar ditandai. Penilaian editorial tidak dibeli melalui kontrak jasa.</p></div>
+</div>
+</section>
+<section class="lpen pad"><h2 class="rv">Bentuk<br>penugasan awal</h2><div class="rv">
+<p>Contoh penugasan terbatas: strategi pesan untuk satu program dan satu audiens utama, dilanjutkan empat aset visual statis. Proyek lain, retainer serta produksi khusus dihitung dari briefnya masing-masing.</p></div></section>
+<section class="lnext"><a class="rv" href="jejak-lab.html"><span class="k">Layanan</span><b>Untuk siapa<br>dan layanan kami</b><p>Fokus awal, janji kerja, dan tiga layanan Jejak Lab.</p><em>Lihat layanan →</em></a><a class="rv" href="jejak-lab-mulai.html"><span class="k">Mari bicara</span><b>Ceritakan<br>kebutuhan Anda</b><p>Informasi awal yang membantu dan langkah berikutnya.</p><em>Mulai bicara →</em></a></section>
+
+<footer class="pad lfoot">
+<a href="jejak-lab.html"><span class="labmark" style="height:44px;gap:7px"><svg width="22" height="44" viewBox="306.0 248.5 188.8 384.5" aria-hidden="true"><path d="M308.00 323.50 Q308.00 318.00 312.97 315.65L445.83 252.85 Q450.80 250.50 450.80 256.00L450.80 349.50 Q450.80 355.00 446.00 357.68L401.60 382.52 Q396.80 385.20 396.80 390.70L396.80 431.00 Q396.80 436.50 391.76 434.29L313.04 399.71 Q308.00 397.50 308.00 392.00Z" fill="#f26a2e" stroke="#f26a2e" stroke-width="2.5" stroke-linejoin="round"/><path d="M308.00 427.00 Q308.00 421.50 313.05 423.67L407.75 464.33 Q412.80 466.50 412.80 472.00L412.80 494.50 Q412.80 500.00 407.87 502.44L312.93 549.56 Q308.00 552.00 308.00 546.50Z" fill="#f26a2e" stroke="#f26a2e" stroke-width="2.5" stroke-linejoin="round"/><path d="M430.50 482.50 Q430.50 477.00 435.53 479.22L487.77 502.28 Q492.80 504.50 492.80 510.00L492.80 570.50 Q492.80 576.00 487.96 578.61L395.84 628.39 Q391.00 631.00 386.04 628.62L330.46 601.88 Q325.50 599.50 325.50 594.00L325.50 572.50 Q325.50 567.00 330.35 564.41L425.65 513.59 Q430.50 511.00 430.50 505.50Z" fill="#f26a2e" stroke="#f26a2e" stroke-width="2.5" stroke-linejoin="round"/><path d="M414.00 401.00 Q414.00 396.50 418.04 394.52L446.76 380.48 Q450.80 378.50 450.80 383.00L450.80 457.00 Q450.80 461.50 446.71 459.61L418.09 446.39 Q414.00 444.50 414.00 440.00Z" fill="#f6f1e6" stroke="#f6f1e6" stroke-width="2.5" stroke-linejoin="round"/></svg><b style="font-size:19.8px;color:#f6f1e6">Jejak Lab</b></span></a>
+<div><div class="tl">Jasa kreatif PT Jejak Sistem Indonesia</div><div class="mono" style="margin-top:8px">© PT Jejak Sistem Indonesia</div></div>
+<nav class="mono"><a href="jejak-lab.html">Layanan</a><a href="jejak-lab-cara-kerja.html">Cara kerja</a><a href="jejak-lab-mulai.html">Mari bicara</a><a href="index.html">Media Jejak Sistem</a><a href="privasi.html">Kebijakan privasi</a></nav>
+</footer>
+
+<script>
+document.getElementById('tg').addEventListener('change',function(e){document.body.classList.toggle('show-notes',e.target.checked)});
+var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* reveal */
+if('IntersectionObserver' in window&&!rm){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}})},{threshold:.12});document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});}else{document.querySelectorAll('.rv').forEach(function(el){el.classList.add('on')});}
+/* jaringan hero */
+(function(){
+if(!document.getElementById('net'))return;
+var svg=document.getElementById('net'),NS='http://www.w3.org/2000/svg',W=1600,H=900;
+svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.setAttribute('preserveAspectRatio','xMidYMid slice');
+var s=7;function rnd(){s=(s*9301+49297)%233280;return s/233280;}
+var pts=[];for(var i=0;i<70;i++){pts.push({x:200+rnd()*1400,y:40+rnd()*780,r:1.5+rnd()*2.5});}
+var hot=pts[0];hot.x=930;hot.y=250;hot.r=7;
+var g=document.createElementNS(NS,'g');svg.appendChild(g);
+var lines=[];
+pts.forEach(function(p,i){var d=pts.map(function(q,j){return {j:j,d:Math.hypot(p.x-q.x,p.y-q.y)}}).filter(function(o){return o.j>i}).sort(function(a,b){return a.d-b.d}).slice(0,2);
+d.forEach(function(o){if(o.d>260)return;var q=pts[o.j],l=document.createElementNS(NS,'line');l.setAttribute('x1',p.x);l.setAttribute('y1',p.y);l.setAttribute('x2',q.x);l.setAttribute('y2',q.y);var h=(p===hot||q===hot);l.setAttribute('class','net-l'+(h?' hot':''));l.style.opacity=h?1:.55;g.appendChild(l);lines.push({l:l,len:o.d,h:h});});});
+/* garis jalur dari titik panas */
+pts.forEach(function(p){var c=document.createElementNS(NS,'circle');c.setAttribute('cx',p.x);c.setAttribute('cy',p.y);c.setAttribute('r',p.r);c.setAttribute('class','net-n'+(p===hot?' hot':''));g.appendChild(c);p.el=c;});
+var ring=document.createElementNS(NS,'circle');ring.setAttribute('cx',hot.x);ring.setAttribute('cy',hot.y);ring.setAttribute('fill','none');ring.setAttribute('stroke','#f26a2e');ring.setAttribute('stroke-width','1.5');g.appendChild(ring);
+if(rm){ring.setAttribute('r',22);return;}
+lines.forEach(function(o,k){o.l.style.strokeDasharray=o.len;o.l.style.strokeDashoffset=o.len;o.l.style.transition='stroke-dashoffset 1.6s ease '+(o.h?1.8:(k*0.02)).toFixed(2)+'s';});
+requestAnimationFrame(function(){requestAnimationFrame(function(){lines.forEach(function(o){o.l.style.strokeDashoffset=0;});});});
+var t0=performance.now();
+(function loop(t){var e=(t-t0)/1000;var r=(e%2.6)/2.6;ring.setAttribute('r',8+r*34);ring.style.opacity=1-r;
+pts.forEach(function(p,i){if(p===hot)return;p.el.style.opacity=.45+.55*Math.abs(Math.sin(e*.6+i));});
+g.setAttribute('transform','translate('+(Math.sin(e*.12)*14).toFixed(1)+' '+(Math.cos(e*.1)*8).toFixed(1)+')');
+requestAnimationFrame(loop);})(t0);
+})();
+/* wilayah */
+(function(){
+var data=[['Kekuasaan','Negara, kebijakan, hukum, institusi, birokrasi, legitimasi, pengaruh, konflik kepentingan, dan siapa yang dapat menentukan keputusan.'],
+['Uang','Harga, kerja, bisnis, kepemilikan, pasar, utang, pajak, investasi, rantai nilai, dan distribusi keuntungan atau risiko.'],
+['Teknologi','Platform, algoritma, data, AI, infrastruktur digital, otomasi, pengawasan, dan perubahan hubungan manusia.'],
+['Lingkungan','Tanah, air, pangan, energi, ekstraksi, iklim, bencana, konservasi, dan pihak yang menanggung biaya ekologis.'],
+['Masyarakat','Kelas, pendidikan, kesehatan, budaya, identitas, keluarga, konsumsi, mobilitas sosial, dan norma yang membentuk pilihan.'],
+['Ruang Hidup','Kota, desa, perumahan, transportasi, migrasi, ruang publik, geografi, dan desain yang membentuk kehidupan sehari-hari.']];
+if(!document.getElementById('wsvg'))return;var svg=document.getElementById('wsvg'),NS='http://www.w3.org/2000/svg',info=document.getElementById('winfo'),R=175,nodes=[],ls=[];
+function el(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);return e;}
+data.forEach(function(d,i){var a=-Math.PI/2+i*Math.PI/3;d.x=Math.cos(a)*R;d.y=Math.sin(a)*R;});
+data.forEach(function(d,i){var n=data[(i+1)%6];svg.appendChild(el('line',{x1:d.x,y1:d.y,x2:n.x,y2:n.y,class:'wl',opacity:.35}));});
+data.forEach(function(d){var l=el('line',{x1:0,y1:0,x2:d.x,y2:d.y,class:'wl'});svg.appendChild(l);ls.push(l);});
+var c=el('g',{});c.appendChild(el('circle',{r:62,fill:'#0c2a5c'}));var t=el('text',{y:6,'text-anchor':'middle',fill:'#f6f1e6','font-family':'Figtree','font-weight':'800','font-size':'20'});t.textContent='Manusia';c.appendChild(t);
+var t2=el('text',{y:28,'text-anchor':'middle',fill:'#f26a2e','font-family':'IBM Plex Mono','font-size':'10','letter-spacing':'1.5'});t2.textContent='TITIK KEMBALI';c.appendChild(t2);
+data.forEach(function(d,i){var g=el('g',{class:'wn',tabindex:0,role:'button',transform:'translate('+d.x+' '+d.y+')'});g.appendChild(el('circle',{r:52}));var tx=el('text',{y:5});tx.textContent=d[0];g.appendChild(tx);svg.appendChild(g);nodes.push(g);
+function show(){nodes.forEach(function(n){n.classList.remove('act')});ls.forEach(function(l){l.classList.remove('act')});g.classList.add('act');ls[i].classList.add('act');info.innerHTML='<b>'+d[0]+'</b><p>'+d[1]+'</p><a href="karya.html?wilayah='+encodeURIComponent(d[0])+'">Lihat karya di wilayah ini →</a>';}
+g.addEventListener('click',show);g.addEventListener('mouseenter',show);g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();show();}});
+if(i===3)show();});
+svg.appendChild(c);
+})();/* jaring kepala halaman */
+document.querySelectorAll('.pnet').forEach(function(svg){
+var NS='http://www.w3.org/2000/svg',W=760,H=420;svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.setAttribute('preserveAspectRatio','xMidYMid slice');
+var s=11;function r(){s=(s*9301+49297)%233280;return s/233280;}
+var P=[];for(var i=0;i<26;i++)P.push({x:60+r()*680,y:20+r()*380});
+P[0].x=520;P[0].y=150;
+P.forEach(function(p,i){P.map(function(q,j){return{j:j,d:Math.hypot(p.x-q.x,p.y-q.y)}}).filter(function(o){return o.j>i}).sort(function(a,b){return a.d-b.d}).slice(0,2).forEach(function(o){if(o.d>220)return;var q=P[o.j],l=document.createElementNS(NS,'line');l.setAttribute('x1',p.x);l.setAttribute('y1',p.y);l.setAttribute('x2',q.x);l.setAttribute('y2',q.y);l.setAttribute('class','pnl');svg.appendChild(l);});});
+P.forEach(function(p,i){var c=document.createElementNS(NS,'circle');c.setAttribute('cx',p.x);c.setAttribute('cy',p.y);c.setAttribute('r',i?2.6:6);if(i)c.setAttribute('class','pnn');else c.setAttribute('fill','#f26a2e');svg.appendChild(c);});
+});
+/* filter karya per wilayah */
+(function(){var f=document.querySelector('.filt');if(!f)return;var sec=document.getElementById('karya-list'),k=document.getElementById('kosong');
+function pick(w){f.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.w===w)});sec.classList.toggle('empty',w!=='Semua');k.textContent='Belum ada karya di wilayah '+w+'. Karya akan muncul di sini setelah terbit.';}
+f.addEventListener('click',function(e){var b=e.target.closest('button');if(b)pick(b.dataset.w);});
+var q=new URLSearchParams(location.search).get('wilayah');pick(q&&f.querySelector('[data-w="'+q+'"]')?q:'Semua');})();
+
+</script>
+</body>
+</html>
