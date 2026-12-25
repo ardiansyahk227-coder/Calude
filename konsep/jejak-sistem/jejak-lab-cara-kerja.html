@@ -52,7 +52,7 @@ header ul{display:flex;list-style:none;margin:0;padding:0}
 header li{display:flex;border-left:2px solid var(--navy)}
 header li a{display:flex;align-items:center;padding:0 22px;font:500 12.5px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--navy)}
 header li a:hover{background:var(--ivory2)}
-header li.cta a{background:var(--navy);color:var(--ivory)}
+header li.cta a{background:var(--orange);color:var(--ink)}
 @media (max-width:980px){header ul li:not(.cta){display:none}}
 /* hero */
 .hero{position:relative;background:var(--navy2);color:var(--ivory);min-height:calc(100svh - 64px);display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
@@ -299,7 +299,7 @@ header li a{padding:18px max(4.5vw,20px);width:100%}
 <header class="labhdr">
 <a class="brand" href="jejak-lab.html" aria-label="Jejak Lab"><span class="labmark" style="height:44px;gap:7px"><svg width="22" height="44" viewBox="306.0 248.5 188.8 384.5" aria-hidden="true"><path d="M308.00 323.50 Q308.00 318.00 312.97 315.65L445.83 252.85 Q450.80 250.50 450.80 256.00L450.80 349.50 Q450.80 355.00 446.00 357.68L401.60 382.52 Q396.80 385.20 396.80 390.70L396.80 431.00 Q396.80 436.50 391.76 434.29L313.04 399.71 Q308.00 397.50 308.00 392.00Z" fill="#f26a2e" stroke="#f26a2e" stroke-width="2.5" stroke-linejoin="round"/><path d="M308.00 427.00 Q308.00 421.50 313.05 423.67L407.75 464.33 Q412.80 466.50 412.80 472.00L412.80 494.50 Q412.80 500.00 407.87 502.44L312.93 549.56 Q308.00 552.00 308.00 546.50Z" fill="#f26a2e" stroke="#f26a2e" stroke-width="2.5" stroke-linejoin="round"/><path d="M430.50 482.50 Q430.50 477.00 435.53 479.22L487.77 502.28 Q492.80 504.50 492.80 510.00L492.80 570.50 Q492.80 576.00 487.96 578.61L395.84 628.39 Q391.00 631.00 386.04 628.62L330.46 601.88 Q325.50 599.50 325.50 594.00L325.50 572.50 Q325.50 567.00 330.35 564.41L425.65 513.59 Q430.50 511.00 430.50 505.50Z" fill="#f26a2e" stroke="#f26a2e" stroke-width="2.5" stroke-linejoin="round"/><path d="M414.00 401.00 Q414.00 396.50 418.04 394.52L446.76 380.48 Q450.80 378.50 450.80 383.00L450.80 457.00 Q450.80 461.50 446.71 459.61L418.09 446.39 Q414.00 444.50 414.00 440.00Z" fill="#0c2a5c" stroke="#0c2a5c" stroke-width="2.5" stroke-linejoin="round"/></svg><b style="font-size:19.8px;color:#0c2a5c">Jejak Lab</b></span></a>
 <button class="burger" aria-expanded="false" aria-label="Buka menu" onclick="var h=this.parentNode;h.classList.toggle('open');this.setAttribute('aria-expanded',h.classList.contains('open'))"><i></i>Menu</button>
-<ul><li><a href="jejak-lab.html">Layanan</a></li><li class="cur"><a href="jejak-lab-cara-kerja.html">Cara kerja</a></li><li class="cta"><a href="jejak-lab-mulai.html">Mari bicara</a></li></ul>
+<ul><li class="cur"><a href="jejak-lab-cara-kerja.html">Cara kerja</a></li><li class="cta"><a href="jejak-lab-mulai.html">Mari bicara</a></li></ul>
 </header>
 
 <style>
@@ -363,6 +363,11 @@ header li a{padding:18px max(4.5vw,20px);width:100%}
 .alur span{font:500 13px "IBM Plex Mono",monospace;color:var(--muted)}
 .alur b{font-size:19px;line-height:1.35;color:var(--navy)}
 
+.nilai .k,.lnext .k{color:var(--navy)}
+.nilai .k::before,.lnext .k::before{content:"";display:inline-block;width:18px;height:3px;background:var(--orange);vertical-align:middle;margin:-2px 10px 0 0}
+.phead .btns{margin-top:28px}
+@media (max-width:860px){.ftab{flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x proximity}.ftab button{flex:0 0 auto;scroll-snap-align:start}}
+
 .lbar{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;background:var(--navy2);color:#c3cfe6;padding:9px max(4.5vw,20px);font:500 12px "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase}
 .lbar a{color:var(--ivory);text-decoration:none}.lbar a:hover{text-decoration:underline}
 .labhdr .brand{text-decoration:none}
@@ -405,7 +410,7 @@ header li a{padding:18px max(4.5vw,20px);width:100%}
 <footer class="pad lfoot">
 <a href="jejak-lab.html"><span class="labmark" style="height:44px;gap:7px"><svg width="22" height="44" viewBox="306.0 248.5 188.8 384.5" aria-hidden="true"><path d="M308.00 323.50 Q308.00 318.00 312.97 315.65L445.83 252.85 Q450.80 250.50 450.80 256.00L450.80 349.50 Q450.80 355.00 446.00 357.68L401.60 382.52 Q396.80 385.20 396.80 390.70L396.80 431.00 Q396.80 436.50 391.76 434.29L313.04 399.71 Q308.00 397.50 308.00 392.00Z" fill="#f26a2e" stroke="#f26a2e" stroke-width="2.5" stroke-linejoin="round"/><path d="M308.00 427.00 Q308.00 421.50 313.05 423.67L407.75 464.33 Q412.80 466.50 412.80 472.00L412.80 494.50 Q412.80 500.00 407.87 502.44L312.93 549.56 Q308.00 552.00 308.00 546.50Z" fill="#f26a2e" stroke="#f26a2e" stroke-width="2.5" stroke-linejoin="round"/><path d="M430.50 482.50 Q430.50 477.00 435.53 479.22L487.77 502.28 Q492.80 504.50 492.80 510.00L492.80 570.50 Q492.80 576.00 487.96 578.61L395.84 628.39 Q391.00 631.00 386.04 628.62L330.46 601.88 Q325.50 599.50 325.50 594.00L325.50 572.50 Q325.50 567.00 330.35 564.41L425.65 513.59 Q430.50 511.00 430.50 505.50Z" fill="#f26a2e" stroke="#f26a2e" stroke-width="2.5" stroke-linejoin="round"/><path d="M414.00 401.00 Q414.00 396.50 418.04 394.52L446.76 380.48 Q450.80 378.50 450.80 383.00L450.80 457.00 Q450.80 461.50 446.71 459.61L418.09 446.39 Q414.00 444.50 414.00 440.00Z" fill="#f6f1e6" stroke="#f6f1e6" stroke-width="2.5" stroke-linejoin="round"/></svg><b style="font-size:19.8px;color:#f6f1e6">Jejak Lab</b></span></a>
 <div><div class="tl">Jasa kreatif PT Jejak Sistem Indonesia</div><div class="mono" style="margin-top:8px">© PT Jejak Sistem Indonesia</div></div>
-<nav class="mono"><a href="jejak-lab.html">Layanan</a><a href="jejak-lab-cara-kerja.html">Cara kerja</a><a href="jejak-lab-mulai.html">Mari bicara</a><a href="index.html">Media Jejak Sistem</a><a href="privasi.html">Kebijakan privasi</a></nav>
+<nav class="mono"><a href="jejak-lab.html">Jejak Lab</a><a href="jejak-lab-cara-kerja.html">Cara kerja</a><a href="jejak-lab-mulai.html">Mari bicara</a><a href="index.html">Media Jejak Sistem</a><a href="privasi.html">Kebijakan privasi</a></nav>
 </footer>
 
 <script>
